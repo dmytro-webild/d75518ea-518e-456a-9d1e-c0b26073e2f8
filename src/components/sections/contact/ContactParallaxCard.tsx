@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useSiteForm } from "@/components/kit/submitForm";
-import { Phone, ShieldCheck, Send } from "lucide-react";
+import { Phone, ShieldCheck, Send, Loader2 } from "lucide-react";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -93,6 +93,8 @@ const ContactParallaxCard = ({
           {/* Horizontal Contact Form */}
           <form onSubmit={form.onSubmit} className="w-full space-y-4">
             {form.honeypot}
+            <input type="hidden" name="recipient_email" value="LanierSolutionsLLC@gmail.com" />
+            <input type="hidden" name="form_name" value="Homepage Bottom Contact Form" />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
               {inputs.map((input, idx) => (
@@ -138,8 +140,17 @@ const ContactParallaxCard = ({
                   aria-live="polite"
                   className="w-full h-12 px-5 text-sm md:text-base font-bold rounded-xl bg-blue-600 text-white cursor-pointer transition-all hover:bg-blue-700 disabled:opacity-50 shadow-lg border border-blue-500/20 flex items-center justify-center gap-2"
                 >
-                  <Send className="w-4 h-4 text-white" />
-                  <span>{form.sent ? successText : form.sending ? sendingText : form.failed ? errorText : buttonText}</span>
+                  {form.sending ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin text-white" />
+                      <span>{sendingText}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4 text-white" />
+                      <span>{form.sent ? successText : form.failed ? errorText : buttonText}</span>
+                    </>
+                  )}
                 </button>
               </div>
             </div>
