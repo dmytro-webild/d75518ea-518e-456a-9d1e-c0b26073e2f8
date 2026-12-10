@@ -27,16 +27,16 @@ export default function HomePage() {
       </div>
 
       {/* Interactive Multistep Cash Offer Application Section */}
-      <section id="cash-offer" data-webild-section="CashOfferSection" data-section="cash-offer" className="py-16 bg-secondary/30">
+      <section id="cash-offer" data-webild-section="CashOfferSection" data-section="cash-offer" className="py-16 bg-slate-50 border-y border-slate-200">
         <div className="max-w-6xl mx-auto px-6 mb-8 text-center">
           <AppearOnScroll variant="fade">
-            <div className="px-4 py-1.5 text-xs font-semibold uppercase tracking-wider card rounded-full w-fit mx-auto mb-3 bg-accent/20 text-accent border border-accent/40">
+            <div className="px-4 py-1.5 text-xs font-bold uppercase tracking-wider card rounded-full w-fit mx-auto mb-3 bg-blue-100 text-blue-800 border border-blue-300">
               Interactive 10-Step Cash Offer Application
             </div>
-            <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground mb-3">
+            <h2 className="text-3xl md:text-5xl font-serif font-bold text-slate-900 mb-3">
               Get Your Instant North Georgia Cash Offer
             </h2>
-            <p className="text-base md:text-lg text-foreground/80 max-w-2xl mx-auto">
+            <p className="text-base md:text-lg text-slate-700 max-w-2xl mx-auto font-medium">
               Fill out the details below. Mel will review your property information and contact you promptly with a fair cash offer.
             </p>
           </AppearOnScroll>
@@ -75,32 +75,32 @@ export default function HomePage() {
             {
               title: "Any Condition — No Repairs Needed",
               description: "Roof leaks, outdated interiors, foundation issues, or deferred maintenance. You don't have to clean or fix a single thing.",
-              imageSrc: "https://img.b2bpic.net/free-photo/ruined-building-russian-s-war-ukraine_23-2149437823.jpg"
+              imageSrc: "https://img.b2bpic.net/free-photo/lifestyle-scene-from-community-showing-care-support-from-people_23-2151261163.jpg"
             },
             {
               title: "Inherited & Probate Properties",
               description: "Navigating estate sales or probate? We assist heirs and legal representatives with fast cash sales and flexible timelines.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/luxury-real-estate/casa-del-sol-1600.webp"
+              imageSrc: "https://img.b2bpic.net/free-photo/residential-brick-house_1388-112.jpg"
             },
             {
               title: "Foreclosure & Debt Relief",
               description: "Behind on mortgage payments or facing tax auctions? We move fast to help resolve debt and preserve equity.",
-              imageSrc: "https://img.b2bpic.net/free-photo/couple-managing-budget-together-kitchen_273609-4833.jpg"
+              imageSrc: "https://img.b2bpic.net/free-photo/house-entrance-japan-building_23-2149301098.jpg"
             },
             {
               title: "Tired Landlord & Tenant Solutions",
               description: "Tired of managing bad tenants, eviction hassles, or non-paying renters? We buy tenant-occupied homes as-is.",
-              imageSrc: "https://img.b2bpic.net/free-photo/desperate-frustrated-adult-worrying-about-eviction-notice-letter-feeling-sad-about-financial-crisis-anxious-man-with-chronic-depression-having-pay-taxes-reading-bank-warning-paper_482257-41135.jpg"
+              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-architecture-italy-style_1203-7262.jpg"
             },
             {
               title: "Flexible Closing Timeline",
               description: "Need to close in 7 days or need 60 days to move? You choose the exact closing date that fits your personal schedule.",
-              imageSrc: "https://img.b2bpic.net/free-photo/giving-keys-apartment-owner_1098-19811.jpg"
+              imageSrc: "https://img.b2bpic.net/free-photo/hand-holding-keys-outdoors_23-2151015226.jpg"
             },
             {
               title: "Direct Buyer Disclosures",
               description: "We are direct property acquirers. We disclose all investor partnerships and contract assignment options up front.",
-              imageSrc: "https://img.b2bpic.net/free-photo/senior-businessman-with-arms-crossed-outside-modern-office-building_1139-1083.jpg"
+              imageSrc: "https://img.b2bpic.net/free-photo/businessman_23-2148006268.jpg"
             }
           ]}
         />

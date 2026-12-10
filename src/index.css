@@ -4,31 +4,31 @@
 @import "./styles/masks.css";
 
 :root {
-  --primary-cta: #1a1a1a;
-  --primary-cta-text: #faf8f5;
-  --secondary-cta: #f0ece6;
-  --secondary-cta-text: #1a1a1a;
-  --background-accent: #f0ece6;
+  --primary-cta: #1d4ed8;
+  --primary-cta-text: #ffffff;
+  --secondary-cta: #eff6ff;
+  --secondary-cta-text: #1d4ed8;
+  --background-accent: #f8fafc;
 
-  --background: #faf8f5;
-  --foreground: #1a1a1a;
+  --background: #ffffff;
+  --foreground: #0f172a;
   --card: #ffffff;
-  --card-foreground: var(--foreground);
-  --popover: var(--card);
-  --popover-foreground: var(--foreground);
-  --primary: var(--primary-cta);
-  --primary-foreground: var(--primary-cta-text);
-  --secondary: var(--secondary-cta);
-  --secondary-foreground: var(--secondary-cta-text);
-  --muted: oklch(0.97 0 89.88);
-  --muted-foreground: oklch(0.2178 0 89.88);
-  --accent: #c9a96e;
-  --accent-foreground: oklch(0.2178 0 89.88);
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #1d4ed8;
+  --primary-foreground: #ffffff;
+  --secondary: #eff6ff;
+  --secondary-foreground: #1d4ed8;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --accent: #2563eb;
+  --accent-foreground: #ffffff;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: oklch(0.8884 0.004 79.69);
-  --input: oklch(0.8884 0.004 79.69);
-  --ring: var(--primary-cta);
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #1d4ed8;
   --radius: 0.75rem;
 
 }
@@ -104,21 +104,34 @@ h6 {
 }
 
 .card {
-  backdrop-filter: blur(8px);
-  background: linear-gradient(to bottom right, color-mix(in srgb, var(--color-card) 90%, transparent), color-mix(in srgb, var(--color-card) 70%, transparent));
-  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06);
-  border: 1px solid color-mix(in srgb, var(--color-foreground) 8%, transparent);
+  background: #ffffff;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
+  border: 1px solid #e2e8f0;
 }
 
 .btn-primary {
-  background: var(--color-primary);
-  box-shadow: none;
+  background-color: #1d4ed8;
+  color: #ffffff !important;
+  font-weight: 700;
+  box-shadow: 0 4px 14px 0 rgba(29, 78, 216, 0.35);
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #1e40af;
+  box-shadow: 0 6px 20px 0 rgba(29, 78, 216, 0.45);
 }
 
 .btn-secondary {
-  background: var(--color-secondary);
-  box-shadow: none;
-  border: none;
+  background-color: #eff6ff;
+  color: #1d4ed8 !important;
+  border: 1px solid #bfdbfe;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background-color: #dbeafe;
 }
 
 .btn-primary,
@@ -126,9 +139,4 @@ h6 {
 button.card {
   min-height: 3rem;
   min-width: 3rem;
-}
-
-.font-semibold,
-.font-medium {
-  font-weight: 400 !important;
 }
