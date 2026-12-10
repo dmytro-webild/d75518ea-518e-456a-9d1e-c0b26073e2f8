@@ -75,32 +75,32 @@ export default function HomePage() {
             {
               title: "Any Condition — No Repairs Needed",
               description: "Roof leaks, outdated interiors, foundation issues, or deferred maintenance. You don't have to clean or fix a single thing.",
-              imageSrc: "photo://suburban residential house exterior needing minor paint and roof repairs"
+              imageSrc: "https://img.b2bpic.net/free-photo/lifestyle-scene-from-community-showing-care-support-from-people_23-2151261163.jpg"
             },
             {
               title: "Inherited & Probate Properties",
               description: "Navigating estate sales or probate? We assist heirs and legal representatives with fast cash sales and flexible timelines.",
-              imageSrc: "photo://classic suburban family home front lawn sunny day"
+              imageSrc: "https://img.b2bpic.net/free-photo/residential-brick-house_1388-112.jpg"
             },
             {
               title: "Foreclosure & Debt Relief",
               description: "Behind on mortgage payments or facing tax auctions? We move fast to help resolve debt and preserve equity.",
-              imageSrc: "photo://modern brick residential home exterior with manicured lawn"
+              imageSrc: "https://img.b2bpic.net/free-photo/house-entrance-japan-building_23-2149301098.jpg"
             },
             {
               title: "Tired Landlord & Tenant Solutions",
               description: "Tired of managing bad tenants, eviction hassles, or non-paying renters? We buy tenant-occupied homes as-is.",
-              imageSrc: "photo://suburban single family house exterior drive way"
+              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-architecture-italy-style_1203-7262.jpg"
             },
             {
               title: "Flexible Closing Timeline",
               description: "Need to close in 7 days or need 60 days to move? You choose the exact closing date that fits your personal schedule.",
-              imageSrc: "photo://real estate transaction closing key handover near house"
+              imageSrc: "https://img.b2bpic.net/free-photo/hand-holding-keys-outdoors_23-2151015226.jpg"
             },
             {
               title: "Direct Buyer Disclosures",
               description: "We are direct property acquirers. We disclose all investor partnerships and contract assignment options up front.",
-              imageSrc: "photo://professional real estate buyer standing outside suburban house"
+              imageSrc: "https://img.b2bpic.net/free-photo/businessman_23-2148006268.jpg"
             }
           ]}
         />
