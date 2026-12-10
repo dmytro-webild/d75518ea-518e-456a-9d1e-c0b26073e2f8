@@ -11,7 +11,8 @@ import { Phone, DollarSign, ShieldCheck } from "lucide-react";
 gsap.registerPlugin(ScrollTrigger);
 
 type HeroVideoScrollProps = {
-  videoSrc: string;
+  videoSrc?: string;
+  imageSrc?: string;
   tag: string;
   title: string;
   description: string;
@@ -24,6 +25,7 @@ type HeroVideoScrollProps = {
 
 const HeroVideoScroll = ({
   videoSrc,
+  imageSrc,
   tag,
   title,
   description,
@@ -39,6 +41,10 @@ const HeroVideoScroll = ({
   const [showLoader, setShowLoader] = useState(true);
 
   useEffect(() => {
+    if (imageSrc) {
+      setIsVideoLoaded(true);
+      return;
+    }
     const video = videoRef.current;
     if (!video) return;
     primeVideo(video);
@@ -61,7 +67,7 @@ const HeroVideoScroll = ({
       video.removeEventListener("loadeddata", handleCanPlayThrough);
       clearTimeout(timeout);
     };
-  }, []);
+  }, [imageSrc]);
 
   useGSAP(
     () => {
@@ -143,19 +149,27 @@ const HeroVideoScroll = ({
         )}
       </AnimatePresence>
 
-      <div ref={sectionRef} className="relative h-[300vh] mb-20">
+      <div ref={sectionRef} className={imageSrc ? "relative min-h-svh flex flex-col justify-between overflow-hidden mb-20" : "relative h-[300vh] mb-20"}>
         <section
           aria-label="Hero section"
-          className="sticky top-0 overflow-hidden flex flex-col justify-between w-full h-svh"
+          className={imageSrc ? "relative overflow-hidden flex flex-col justify-between w-full min-h-svh pb-16" : "sticky top-0 overflow-hidden flex flex-col justify-between w-full h-svh"}
         >
-          <video
-            ref={videoRef}
-            src={videoSrc}
-            muted
-            playsInline
-            preload="auto"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
+          {imageSrc ? (
+            <img
+              src={imageSrc}
+              alt="We Buy Homes Cash North Georgia"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+          ) : (
+            <video
+              ref={videoRef}
+              src={videoSrc}
+              muted
+              playsInline
+              preload="auto"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+          )}
 
           <div
             className="absolute inset-0 bg-black/60"
