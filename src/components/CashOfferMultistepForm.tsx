@@ -420,6 +420,7 @@ export default function CashOfferMultistepForm({
       "County": `${data.county} County`,
       "Parcel Number / APN": data.parcelNumber.trim() || "N/A",
       "Property Type": data.propertyType,
+      "Acreage / Lot Size": data.acreage.trim() || "N/A",
       "Square Footage": data.squareFootage.trim() || "N/A",
       "Year Built": data.yearBuilt.trim() || "N/A",
       "Bedrooms": `${data.bedrooms} Bed`,
@@ -431,8 +432,10 @@ export default function CashOfferMultistepForm({
       "1st Mortgage Balance": data.firstMortgage.trim() || "$0 / Free & Clear",
       "2nd Mortgage / HELOC": data.secondMortgage.trim() || "$0",
       "Active Liens": data.liens.join(", ") || "None",
+      "Liens Amount ($)": data.liensAmount.trim() || "$0",
       "Back Taxes Owed": data.backTaxes.trim() || "$0",
       "HOA Dues Owed": data.hoaDuesOwed.trim() || "$0",
+      "Total Debt Owed ($)": data.totalDebtOwed.trim() || "$0",
       "Estimated Value": data.estimatedValue.trim() || "N/A",
       "Step 4 Notes": data.financialNotes.trim() || "None",
 
@@ -464,11 +467,13 @@ export default function CashOfferMultistepForm({
       "Monthly Rent": data.monthlyRent.trim() || "N/A",
       "Lease Term Status": data.leaseStatus || "N/A",
       "Rent Payment Status": data.rentPaymentStatus || "N/A",
+      "Eviction Status": data.evictionStatus || "None",
       "Step 7 Notes": data.occupancyNotes.trim() || "None",
 
       // Step 8: HOA & Insurance Status
       "HOA Status": data.hasHOA,
       "HOA Fees": data.hoaFees.trim() || "N/A",
+      "HOA Violations": data.hoaViolations || "None",
       "Insurance Status": data.insuranceStatus,
       "Step 8 Notes": data.hoaNotes.trim() || "None",
 
@@ -496,7 +501,7 @@ export default function CashOfferMultistepForm({
     }
     if (siteForm.sending || siteForm.sent) return;
     if (!validateStep(10)) return;
-    siteForm.onSubmit(e);
+    siteForm.submitFields(getFormattedData());
   };
 
   const stepsList = [
