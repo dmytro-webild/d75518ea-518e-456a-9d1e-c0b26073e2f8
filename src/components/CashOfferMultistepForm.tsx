@@ -351,13 +351,6 @@ export default function CashOfferMultistepForm({
         return false;
       }
     }
-    if (currentStep === 2 || currentStep === 10) {
-      if (!data.owners || data.owners.length === 0 || data.owners.some((o) => !o.name.trim())) {
-        setValidationError("Please enter the legal name for all owners in Step 2.");
-        if (currentStep === 10) setStep(2);
-        return false;
-      }
-    }
     if (currentStep === 3 || currentStep === 10) {
       if (!data.propertyAddress.trim()) {
         setValidationError("Please enter the property street address in Step 3.");
@@ -365,20 +358,9 @@ export default function CashOfferMultistepForm({
         return false;
       }
     }
-    if (currentStep === 9 || currentStep === 10) {
-      if (!data.desiredPrice.trim()) {
-        setValidationError("Please specify your desired cash price in Step 9.");
-        if (currentStep === 10) setStep(9);
-        return false;
-      }
-    }
     if (currentStep === 10) {
-      if (!data.tcpaConsent) {
-        setValidationError("Please accept the contact consent checkbox to receive your offer.");
-        return false;
-      }
-      if (!data.disclosureAccepted) {
-        setValidationError("Please acknowledge the property acquisition disclosure.");
+      if (!data.tcpaConsent || !data.disclosureAccepted) {
+        setValidationError("Please check both consent and disclosure boxes below to submit your cash offer application.");
         return false;
       }
     }
@@ -398,50 +380,54 @@ export default function CashOfferMultistepForm({
   };
 
   const getFormattedData = (): Record<string, string> => {
+    const defaultOwner = `${data.firstName} ${data.lastName}`.trim();
+    const ownerList = data.owners.map((o) => o.name.trim()).filter(Boolean);
+    const deededOwners = ownerList.length > 0 ? ownerList.join(", ") : (defaultOwner || "Applicant");
+
     return {
       recipient_email: "LanierSolutionsLLC@gmail.com",
       form_name: "Main Cash Offer Application",
 
       // Step 1: Applicant
-      "Applicant First Name": data.firstName,
-      "Applicant Middle Name": data.middleName || "N/A",
-      "Applicant Last Name": data.lastName,
-      "Applicant Phone": data.phone,
-      "Applicant Email": data.email || "N/A",
-      "Mailing Address": data.mailingAddress || "Same as property address",
+      "Applicant First Name": data.firstName.trim(),
+      "Applicant Middle Name": data.middleName.trim() || "N/A",
+      "Applicant Last Name": data.lastName.trim(),
+      "Applicant Phone": data.phone.trim(),
+      "Applicant Email": data.email.trim() || "N/A",
+      "Mailing Address": data.mailingAddress.trim() || "Same as property address",
       "Preferred Contact Method": data.preferredContact,
-      "Step 1 Notes": data.applicantNotes || "None",
+      "Step 1 Notes": data.applicantNotes.trim() || "None",
 
       // Step 2: Ownership
-      "Deeded Owners": data.owners.map((o) => o.name).filter(Boolean).join(", "),
+      "Deeded Owners": deededOwners,
       "Marital Status": data.maritalStatus,
-      "Spouse Name": data.spouseName || "N/A",
-      "Ownership Percentage": data.ownershipPercentage,
-      "Ownership Types": data.ownershipTypes.join(", ") || "None",
+      "Spouse Name": data.spouseName.trim() || "N/A",
+      "Ownership Percentage": data.ownershipPercentage || "100%",
+      "Ownership Types": data.ownershipTypes.join(", ") || "Individual",
       "Authority to Sell": data.authorityToSell,
       "All Deeded Owners Agree": data.allOwnersAgree,
-      "Step 2 Notes": data.ownershipNotes || "None",
+      "Step 2 Notes": data.ownershipNotes.trim() || "None",
 
       // Step 3: Property
-      "Property Street Address": data.propertyAddress,
+      "Property Street Address": data.propertyAddress.trim(),
       "County": `${data.county} County`,
-      "Parcel Number / APN": data.parcelNumber || "N/A",
+      "Parcel Number / APN": data.parcelNumber.trim() || "N/A",
       "Property Type": data.propertyType,
-      "Square Footage": data.squareFootage || "N/A",
-      "Year Built": data.yearBuilt || "N/A",
+      "Square Footage": data.squareFootage.trim() || "N/A",
+      "Year Built": data.yearBuilt.trim() || "N/A",
       "Bedrooms": `${data.bedrooms} Bed`,
       "Bathrooms": `${data.bathrooms} Bath`,
       "Structures & Amenities": data.structures.join(", ") || "None",
-      "Step 3 Notes": data.propertyNotes || "None",
+      "Step 3 Notes": data.propertyNotes.trim() || "None",
 
       // Step 4: Financial
-      "1st Mortgage Balance": data.firstMortgage || "$0 / Free & Clear",
-      "2nd Mortgage / HELOC": data.secondMortgage || "$0",
+      "1st Mortgage Balance": data.firstMortgage.trim() || "$0 / Free & Clear",
+      "2nd Mortgage / HELOC": data.secondMortgage.trim() || "$0",
       "Active Liens": data.liens.join(", ") || "None",
-      "Back Taxes Owed": data.backTaxes || "$0",
-      "HOA Dues Owed": data.hoaDuesOwed || "$0",
-      "Estimated Value": data.estimatedValue || "N/A",
-      "Step 4 Notes": data.financialNotes || "None",
+      "Back Taxes Owed": data.backTaxes.trim() || "$0",
+      "HOA Dues Owed": data.hoaDuesOwed.trim() || "$0",
+      "Estimated Value": data.estimatedValue.trim() || "N/A",
+      "Step 4 Notes": data.financialNotes.trim() || "None",
 
       // Step 5: Legal Status
       "Foreclosure Status": data.foreclosureStatus,
@@ -450,7 +436,7 @@ export default function CashOfferMultistepForm({
       "Tax Sale Status": data.taxSaleStatus,
       "Code Violations": data.codeViolations,
       "Open Permits": data.openPermits,
-      "Step 5 Notes": data.legalNotes || "None",
+      "Step 5 Notes": data.legalNotes.trim() || "None",
 
       // Step 6: Property Condition
       "Roof Condition": data.roofCondition,
@@ -461,30 +447,30 @@ export default function CashOfferMultistepForm({
       "Interior Condition": data.interiorCondition,
       "Exterior Condition": data.exteriorCondition,
       "Yard & Landscaping Condition": data.landscapingCondition,
-      "Repairs Description": data.conditionDescription || "None",
+      "Repairs Description": data.conditionDescription.trim() || "None",
       "Estimated Repair Cost": data.estimatedRepairCost,
       "Uploaded Photos": data.uploadedPhotos.map((p) => `${p.name} (${p.size})`).join(", ") || "None",
-      "Step 6 Notes": data.conditionNotes || "None",
+      "Step 6 Notes": data.conditionNotes.trim() || "None",
 
       // Step 7: Occupancy Status
       "Current Occupancy": data.occupancyStatus,
-      "Monthly Rent": data.monthlyRent || "N/A",
+      "Monthly Rent": data.monthlyRent.trim() || "N/A",
       "Lease Term Status": data.leaseStatus || "N/A",
       "Rent Payment Status": data.rentPaymentStatus || "N/A",
-      "Step 7 Notes": data.occupancyNotes || "None",
+      "Step 7 Notes": data.occupancyNotes.trim() || "None",
 
       // Step 8: HOA & Insurance Status
       "HOA Status": data.hasHOA,
-      "HOA Fees": data.hoaFees || "N/A",
+      "HOA Fees": data.hoaFees.trim() || "N/A",
       "Insurance Status": data.insuranceStatus,
-      "Step 8 Notes": data.hoaNotes || "None",
+      "Step 8 Notes": data.hoaNotes.trim() || "None",
 
       // Step 9: Selling Terms & Motivation
-      "Desired Cash Offer Price": data.desiredPrice,
+      "Desired Cash Offer Price": data.desiredPrice.trim() || "Open / Best Cash Offer",
       "Selling Motivation": data.sellingMotivation,
       "Target Closing Timeline": data.targetClosingTimeline,
       "Term Flexibility": data.termFlexibility.join(", ") || "None",
-      "Step 9 Notes": data.sellingNotes || "None",
+      "Step 9 Notes": data.sellingNotes.trim() || "None",
 
       // Step 10: Review & Consent
       "Uploaded Documents": data.uploadedDocuments.map((d) => d.name).join(", ") || "None",
@@ -1731,7 +1717,7 @@ export default function CashOfferMultistepForm({
                 </div>
 
                 {/* Disclosures & TCPA Consent Checkboxes */}
-                <div className="space-y-3 bg-card p-4 rounded-xl border border-foreground/10">
+                <div className={`space-y-3 bg-card p-4 rounded-xl border transition-all ${validationError && (!data.tcpaConsent || !data.disclosureAccepted) ? "border-destructive ring-2 ring-destructive/20 bg-destructive/5" : "border-foreground/10"}`}>
                   <label className="flex items-start gap-3 cursor-pointer text-xs">
                     <input
                       type="checkbox"
@@ -1796,6 +1782,14 @@ export default function CashOfferMultistepForm({
             </div>
           </motion.div>
         </AnimatePresence>
+
+        {/* Validation & Submission Error Warning (Directly above submit button) */}
+        {(validationError || siteForm.failed) && (
+          <div className="p-4 rounded-xl bg-destructive/10 border border-destructive/30 text-destructive text-sm flex items-center gap-2" role="alert">
+            <AlertTriangle className="w-5 h-5 flex-shrink-0" />
+            <span>{validationError || siteForm.error || "Application submission failed. Please try again or call Mel at 470-628-7800."}</span>
+          </div>
+        )}
 
         {/* Form Controls: Navigation Buttons */}
         <div className="flex items-center justify-between pt-6 border-t border-foreground/10">
