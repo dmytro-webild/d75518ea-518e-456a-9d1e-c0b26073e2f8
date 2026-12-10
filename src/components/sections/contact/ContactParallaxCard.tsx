@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useSiteForm } from "@/components/kit/submitForm";
-import { Phone, ShieldCheck, Send, Loader2 } from "lucide-react";
+import { Phone, ShieldCheck, Send, Loader2, AlertTriangle } from "lucide-react";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -155,6 +155,13 @@ const ContactParallaxCard = ({
               </div>
             </div>
           </form>
+
+          {form.failed && (
+            <div className="mt-4 p-3 rounded-xl bg-destructive/10 border border-destructive/30 text-destructive text-sm flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4 flex-shrink-0" />
+              <span>{form.error || errorText}</span>
+            </div>
+          )}
 
           {/* Form Footer */}
           {footerText && (
