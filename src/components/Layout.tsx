@@ -1,99 +1,125 @@
 import { Outlet } from "react-router-dom";
 import NavbarFullscreenStatic from "@/components/navbars/NavbarFullscreenStatic";
 import FooterBasic from "@/components/sections/footer/FooterBasic";
+import CashOfferModal from "@/components/CashOfferModal";
+import { Phone, DollarSign } from "lucide-react";
 
 export default function Layout() {
   return (
-    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground">
+    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground pb-16 md:pb-0">
       <header data-webild-section="Header">
         <NavbarFullscreenStatic
-          logo="Le Cercle"
+          logo="We Buy Homes Cash"
+          phone="470-628-7800"
           navItems={[
             {
-              name: "Properties",
-              href: "#properties"
+              name: "Get Cash Offer",
+              href: "#cash-offer"
             },
             {
-              name: "About",
+              name: "About Us & Services",
               href: "#about"
             },
             {
-              name: "Contact",
+              name: "Properties We Buy",
+              href: "#properties"
+            },
+            {
+              name: "Contact Mel",
               href: "#contact"
             }
           ]}
           ctaButton={{
-            text: "Book a Tour",
-            href: "#contact"
+            text: "Get My Cash Offer",
+            href: "#cash-offer"
           }}
         />
       </header>
+
       <main className="flex-grow">
         <Outlet />
       </main>
+
+      <CashOfferModal />
+
+      {/* Floating Sticky Contact Buttons */}
+      <div className="fixed bottom-4 right-4 left-4 sm:left-auto sm:right-6 z-50 flex flex-col sm:flex-row items-center gap-2 pointer-events-auto">
+        <a
+          href="tel:470-628-7800"
+          className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-accent text-accent-foreground text-sm font-extrabold shadow-2xl border-2 border-white/20 hover:scale-105 transition-all cursor-pointer"
+        >
+          <Phone className="w-4 h-4 animate-bounce" />
+          <span>CALL OR TEXT MEL: 470-628-7800</span>
+        </a>
+
+        <a
+          href="#cash-offer"
+          className="hidden sm:flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-xl border border-white/10 hover:scale-105 transition-all cursor-pointer"
+        >
+          <DollarSign className="w-4 h-4 text-accent" />
+          <span>Get My Cash Offer</span>
+        </a>
+      </div>
+
       <footer data-webild-section="Footer">
         <FooterBasic
           columns={[
             {
-              title: "Properties",
+              title: "Cash Offers",
               items: [
                 {
-                  label: "Villas",
+                  label: "Get My Cash Offer",
+                  href: "#cash-offer"
+                },
+                {
+                  label: "How We Buy Homes",
                   href: "#properties"
                 },
                 {
-                  label: "Apartments",
-                  href: "#"
-                },
-                {
-                  label: "Penthouses",
-                  href: "#"
-                },
-                {
-                  label: "New Developments",
-                  href: "#"
+                  label: "North GA Counties Served",
+                  href: "#about"
                 }
               ]
             },
             {
-              title: "Services",
+              title: "Property Situations",
               items: [
                 {
-                  label: "Property Search",
-                  href: "#"
+                  label: "Inherited & Probate",
+                  href: "#properties"
                 },
                 {
-                  label: "Legal Assistance",
-                  href: "#"
+                  label: "Foreclosure Prevention",
+                  href: "#properties"
                 },
                 {
-                  label: "Interior Design",
-                  href: "#"
+                  label: "Heavy Repair Homes",
+                  href: "#properties"
                 },
                 {
-                  label: "Property Management",
-                  href: "#"
+                  label: "Tired Landlords",
+                  href: "#properties"
                 }
               ]
             },
             {
-              title: "Locations",
+              title: "North GA Areas",
               items: [
                 {
-                  label: "Golden Mile",
-                  href: "#"
+                  label: "Fulton & Gwinnett",
+                  href: "#about"
                 },
                 {
-                  label: "Puerto Banús",
-                  href: "#"
+                  label: "Cobb & DeKalb",
+                  href: "#about"
                 },
                 {
-                  label: "Sierra Blanca",
-                  href: "#"
+                  label: "Cherokee & Forsyth",
+                  href: "#about"
                 },
                 {
-                  label: "La Zagaleta",
-                  href: "#"
+                  label: "Hall & Paulding",
+                  href: "#about"
                 }
               ]
             },
@@ -101,26 +127,22 @@ export default function Layout() {
               title: "Company",
               items: [
                 {
-                  label: "About Us",
-                  href: "#"
+                  label: "About We Buy Homes Cash",
+                  href: "#about"
                 },
                 {
-                  label: "Contact",
+                  label: "Call/Text Mel: 470-628-7800",
+                  href: "tel:470-628-7800"
+                },
+                {
+                  label: "Contact Direct",
                   href: "#contact"
-                },
-                {
-                  label: "Privacy Policy",
-                  href: "#"
-                },
-                {
-                  label: "Terms of Service",
-                  href: "#"
                 }
               ]
             }
           ]}
-          leftText="© 2026 Le Cercle. All rights reserved."
-          rightText="Marbella, Costa del Sol"
+          leftText="© 2026 We Buy Homes Cash. Residential Property Acquisition Company."
+          rightText="North Georgia, USA"
         />
       </footer>
     </div>

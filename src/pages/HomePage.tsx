@@ -2,6 +2,8 @@ import HeroVideoScroll from "@/components/sections/hero/HeroVideoScroll";
 import AboutTextFill from "@/components/sections/about/AboutTextFill";
 import FeaturesMediaColumns from "@/components/sections/features/FeaturesMediaColumns";
 import ContactParallaxCard from "@/components/sections/contact/ContactParallaxCard";
+import CashOfferMultistepForm from "@/components/CashOfferMultistepForm";
+import AppearOnScroll from "@/components/animation/AppearOnScroll";
 
 export default function HomePage() {
   return (
@@ -10,63 +12,94 @@ export default function HomePage() {
         <HeroVideoScroll
           textAnimation="fade"
           videoSrc="https://storage.googleapis.com/webild/default/templates/luxury-real-estate/hero.mp4"
-          tag="Le Cercle Premium Real Estate"
-          title="Live Where the Sun Meets the Sea"
-          description="Exclusive beachfront villas and luxury apartments on the Costa del Sol. Your Mediterranean dream, delivered turnkey."
+          tag="North Georgia Property Acquisition Company"
+          title="We Buy Homes for Cash."
+          description="Any Condition. Flexible Closing. No Obligation."
           primaryButton={{
-            text: "View Properties",
-            href: "#properties"
+            text: "Get My Cash Offer",
+            href: "#cash-offer"
           }}
           secondaryButton={{
-            text: "Book a Tour",
-            href: "#contact"
+            text: "CALL OR TEXT MEL: 470-628-7800",
+            href: "tel:470-628-7800"
           }}
         />
       </div>
 
+      {/* Interactive Multistep Cash Offer Application Section */}
+      <section id="cash-offer" data-webild-section="CashOfferSection" data-section="cash-offer" className="py-16 bg-secondary/30">
+        <div className="max-w-6xl mx-auto px-6 mb-8 text-center">
+          <AppearOnScroll variant="fade">
+            <div className="px-4 py-1.5 text-xs font-semibold uppercase tracking-wider card rounded-full w-fit mx-auto mb-3 bg-accent/20 text-accent border border-accent/40">
+              Interactive 10-Step Cash Offer Application
+            </div>
+            <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground mb-3">
+              Get Your Instant North Georgia Cash Offer
+            </h2>
+            <p className="text-base md:text-lg text-foreground/80 max-w-2xl mx-auto">
+              Fill out the details below. Mel will review your property information and contact you promptly with a fair cash offer.
+            </p>
+          </AppearOnScroll>
+        </div>
+
+        <div className="max-w-5xl mx-auto px-4">
+          <CashOfferMultistepForm compact={false} />
+        </div>
+      </section>
+
       <div id="about" data-webild-section="AboutTextFill" data-webild-section-id="AboutTextFill-1" data-section="about">
         <AboutTextFill
           textAnimation="fade"
-          title="For those who travel like it's an art form."
+          tag="North Georgia Residential Property Acquisitions"
+          title="Fair cash offers for North Georgia homeowners, on your terms."
+          description="We Buy Homes Cash is a residential property acquisition company serving Fulton, Gwinnett, Cobb, DeKalb, Cherokee, Forsyth, Hall, Paulding, Bartow, and surrounding North Georgia counties. We are direct property buyers, not a real estate listing agency."
           imageSrc="https://storage.googleapis.com/webild/default/templates/luxury-real-estate/statement-1600.webp"
+          primaryButton={{
+            text: "Get My Cash Offer",
+            href: "#cash-offer"
+          }}
+          secondaryButton={{
+            text: "CALL OR TEXT MEL: 470-628-7800",
+            href: "tel:470-628-7800"
+          }}
         />
       </div>
 
       <div id="properties" data-webild-section="FeaturesMediaColumns" data-webild-section-id="FeaturesMediaColumns-1" data-section="properties">
         <FeaturesMediaColumns
           textAnimation="fade"
-          tag="Properties"
-          title="Our Villas"
-          description="Handpicked residences in Marbella's most coveted locations, each designed for effortless Mediterranean living."
+          tag="How We Help Homeowners"
+          title="Properties & Situations We Buy"
+          description="We purchase residential properties in ANY condition across North Georgia with flexible terms and zero listing fees."
           items={[
             {
-              title: "Villa Serena",
-              description: "A sunlit 5-bedroom retreat with infinity pool, panoramic sea views, and private garden terraces.",
+              title: "Any Condition — No Repairs Needed",
+              description: "Roof leaks, outdated interiors, foundation issues, or deferred maintenance. You don't have to clean or fix a single thing.",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/luxury-real-estate/villa-serena-1600.webp"
             },
             {
-              title: "Casa del Sol",
-              description: "Contemporary beachfront living with floor-to-ceiling glass, rooftop lounge, and direct beach access.",
+              title: "Inherited & Probate Properties",
+              description: "Navigating estate sales or probate? We assist heirs and legal representatives with fast cash sales and flexible timelines.",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/luxury-real-estate/casa-del-sol-1600.webp"
             },
             {
-              title: "Villa Andalucía",
-              description: "Traditional charm meets modern luxury — courtyard, olive grove, and a heated outdoor pool.",
+              title: "Foreclosure & Debt Relief",
+              description: "Behind on mortgage payments or facing tax auctions? We move fast to help resolve debt and preserve equity.",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/luxury-real-estate/villa-andalucia-1600.webp"
             },
             {
-              title: "The Meridian",
-              description: "Sleek 4-bedroom penthouse villa with smart home technology and sweeping coastal views.",
+              title: "Tired Landlord & Tenant Solutions",
+              description: "Tired of managing bad tenants, eviction hassles, or non-paying renters? We buy tenant-occupied homes as-is.",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/luxury-real-estate/the-meridian-1600.webp"
             },
             {
-              title: "Villa Blanca",
-              description: "Minimalist white-washed estate with private cinema, spa suite, and landscaped Mediterranean gardens.",
+              title: "Flexible Closing Timeline",
+              description: "Need to close in 7 days or need 60 days to move? You choose the exact closing date that fits your personal schedule.",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/luxury-real-estate/villa-blanca-1600.webp"
             },
             {
-              title: "Casa Dorada",
-              description: "Golden-hour perfection — west-facing terraces, wine cellar, and an open-plan chef's kitchen.",
+              title: "Direct Buyer Disclosures",
+              description: "We are direct property acquirers. We disclose all investor partnerships and contract assignment options up front.",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/luxury-real-estate/casa-dorada-1600.webp"
             }
           ]}
@@ -75,30 +108,32 @@ export default function HomePage() {
 
       <div id="contact" data-webild-section="ContactParallaxCard" data-webild-section-id="ContactParallaxCard-1" data-section="contact">
         <ContactParallaxCard
-          title="Get In Touch"
+          title="Contact Mel Direct"
           imageSrc="https://storage.googleapis.com/webild/default/templates/luxury-real-estate/cta-bg-1600.webp"
           inputs={[
             {
               name: "name",
               type: "text",
-              placeholder: "Your name"
+              placeholder: "Your full name",
+              required: true
             },
             {
-              name: "email",
-              type: "email",
-              placeholder: "Your email"
+              name: "phone",
+              type: "tel",
+              placeholder: "Your phone number (Call/Text)",
+              required: true
             }
           ]}
           textarea={{
             name: "message",
-            placeholder: "Tell us about your dream property...",
+            placeholder: "Tell Mel about your North Georgia property or situation...",
             rows: 4
           }}
-          buttonText="Send Message"
-          footerText="Prefer to talk? Book a private tour."
+          buttonText="Submit Inquiry to Mel"
+          footerText="Prefer to call or text right now?"
           footerLink={{
-            text: "Email Us",
-            href: "mailto:hello@lecercle.com",
+            text: "CALL OR TEXT MEL: 470-628-7800",
+            href: "tel:470-628-7800",
             imageSrc: "https://storage.googleapis.com/webild/default/templates/luxury-real-estate/avatar-1600.webp"
           }}
         />
