@@ -20,7 +20,8 @@ import {
   ChevronUp,
   Phone,
   FileText,
-  Info
+  Info,
+  Loader2
 } from "lucide-react";
 import { useSiteForm } from "@/components/kit/submitForm";
 
@@ -338,31 +339,36 @@ export default function CashOfferMultistepForm({
   };
 
   const validateStep = (currentStep: number): boolean => {
-    if (currentStep === 1) {
+    if (currentStep === 1 || currentStep === 10) {
       if (!data.firstName.trim() || !data.lastName.trim()) {
-        setValidationError("Please enter your first and last name.");
+        setValidationError("Please enter your first and last name in Step 1.");
+        if (currentStep === 10) setStep(1);
         return false;
       }
       if (!data.phone.trim() || data.phone.replace(/\D/g, "").length < 10) {
-        setValidationError("Please enter a valid 10-digit phone number.");
+        setValidationError("Please enter a valid 10-digit phone number in Step 1.");
+        if (currentStep === 10) setStep(1);
         return false;
       }
     }
-    if (currentStep === 2) {
+    if (currentStep === 2 || currentStep === 10) {
       if (data.owners.some((o) => !o.name.trim())) {
-        setValidationError("Please enter the legal name for all owners.");
+        setValidationError("Please enter the legal name for all owners in Step 2.");
+        if (currentStep === 10) setStep(2);
         return false;
       }
     }
-    if (currentStep === 3) {
+    if (currentStep === 3 || currentStep === 10) {
       if (!data.propertyAddress.trim()) {
-        setValidationError("Please enter the property street address.");
+        setValidationError("Please enter the property street address in Step 3.");
+        if (currentStep === 10) setStep(3);
         return false;
       }
     }
-    if (currentStep === 9) {
+    if (currentStep === 9 || currentStep === 10) {
       if (!data.desiredPrice.trim()) {
-        setValidationError("Please specify your desired cash price.");
+        setValidationError("Please specify your desired cash price in Step 9.");
+        if (currentStep === 10) setStep(9);
         return false;
       }
     }
@@ -391,10 +397,107 @@ export default function CashOfferMultistepForm({
     if (step > 1) setStep(step - 1);
   };
 
+  const getFormattedData = (): Record<string, string> => {
+    return {
+      recipient_email: "LanierSolutionsLLC@gmail.com",
+      form_name: "Main Cash Offer Application",
+
+      // Step 1: Applicant
+      "Applicant First Name": data.firstName,
+      "Applicant Middle Name": data.middleName || "N/A",
+      "Applicant Last Name": data.lastName,
+      "Applicant Phone": data.phone,
+      "Applicant Email": data.email || "N/A",
+      "Mailing Address": data.mailingAddress || "Same as property address",
+      "Preferred Contact Method": data.preferredContact,
+      "Step 1 Notes": data.applicantNotes || "None",
+
+      // Step 2: Ownership
+      "Deeded Owners": data.owners.map((o) => o.name).filter(Boolean).join(", "),
+      "Marital Status": data.maritalStatus,
+      "Spouse Name": data.spouseName || "N/A",
+      "Ownership Percentage": data.ownershipPercentage,
+      "Ownership Types": data.ownershipTypes.join(", ") || "None",
+      "Authority to Sell": data.authorityToSell,
+      "All Deeded Owners Agree": data.allOwnersAgree,
+      "Step 2 Notes": data.ownershipNotes || "None",
+
+      // Step 3: Property
+      "Property Street Address": data.propertyAddress,
+      "County": `${data.county} County`,
+      "Parcel Number / APN": data.parcelNumber || "N/A",
+      "Property Type": data.propertyType,
+      "Square Footage": data.squareFootage || "N/A",
+      "Year Built": data.yearBuilt || "N/A",
+      "Bedrooms": `${data.bedrooms} Bed`,
+      "Bathrooms": `${data.bathrooms} Bath`,
+      "Structures & Amenities": data.structures.join(", ") || "None",
+      "Step 3 Notes": data.propertyNotes || "None",
+
+      // Step 4: Financial
+      "1st Mortgage Balance": data.firstMortgage || "$0 / Free & Clear",
+      "2nd Mortgage / HELOC": data.secondMortgage || "$0",
+      "Active Liens": data.liens.join(", ") || "None",
+      "Back Taxes Owed": data.backTaxes || "$0",
+      "HOA Dues Owed": data.hoaDuesOwed || "$0",
+      "Estimated Value": data.estimatedValue || "N/A",
+      "Step 4 Notes": data.financialNotes || "None",
+
+      // Step 5: Legal Status
+      "Foreclosure Status": data.foreclosureStatus,
+      "Scheduled Auction Date": data.auctionDate || "N/A",
+      "Bankruptcy Status": data.bankruptcyStatus,
+      "Tax Sale Status": data.taxSaleStatus,
+      "Code Violations": data.codeViolations,
+      "Open Permits": data.openPermits,
+      "Step 5 Notes": data.legalNotes || "None",
+
+      // Step 6: Property Condition
+      "Roof Condition": data.roofCondition,
+      "HVAC Condition": data.hvacCondition,
+      "Plumbing Condition": data.plumbingCondition,
+      "Electrical Condition": data.electricalCondition,
+      "Foundation Condition": data.foundationCondition,
+      "Interior Condition": data.interiorCondition,
+      "Exterior Condition": data.exteriorCondition,
+      "Yard & Landscaping Condition": data.landscapingCondition,
+      "Repairs Description": data.conditionDescription || "None",
+      "Estimated Repair Cost": data.estimatedRepairCost,
+      "Uploaded Photos": data.uploadedPhotos.map((p) => `${p.name} (${p.size})`).join(", ") || "None",
+      "Step 6 Notes": data.conditionNotes || "None",
+
+      // Step 7: Occupancy Status
+      "Current Occupancy": data.occupancyStatus,
+      "Monthly Rent": data.monthlyRent || "N/A",
+      "Lease Term Status": data.leaseStatus || "N/A",
+      "Rent Payment Status": data.rentPaymentStatus || "N/A",
+      "Step 7 Notes": data.occupancyNotes || "None",
+
+      // Step 8: HOA & Insurance Status
+      "HOA Status": data.hasHOA,
+      "HOA Fees": data.hoaFees || "N/A",
+      "Insurance Status": data.insuranceStatus,
+      "Step 8 Notes": data.hoaNotes || "None",
+
+      // Step 9: Selling Terms & Motivation
+      "Desired Cash Offer Price": data.desiredPrice,
+      "Selling Motivation": data.sellingMotivation,
+      "Target Closing Timeline": data.targetClosingTimeline,
+      "Term Flexibility": data.termFlexibility.join(", ") || "None",
+      "Step 9 Notes": data.sellingNotes || "None",
+
+      // Step 10: Review & Consent
+      "Uploaded Documents": data.uploadedDocuments.map((d) => d.name).join(", ") || "None",
+      "Contact & SMS Consent (TCPA)": data.tcpaConsent ? "Agreed" : "Not Agreed",
+      "Acquisition Disclosure": data.disclosureAccepted ? "Accepted" : "Not Accepted",
+    };
+  };
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!validateStep(10)) return;
-    siteForm.onSubmit(e);
+    const fields = getFormattedData();
+    siteForm.submitFields(fields);
   };
 
   const stepsList = [
@@ -412,15 +515,18 @@ export default function CashOfferMultistepForm({
 
   if (isSubmitted || siteForm.sent) {
     return (
-      <div className="card rounded-2xl p-8 md:p-12 text-center max-w-2xl mx-auto border border-blue-200 bg-white text-slate-900 shadow-2xl">
+      <div className="card rounded-2xl p-8 md:p-12 text-center max-w-2xl mx-auto border border-blue-200 bg-white text-slate-900 shadow-2xl" role="alert" aria-live="polite">
         <div className="w-16 h-16 rounded-full bg-blue-100 text-blue-700 mx-auto flex items-center justify-center mb-6">
           <CheckCircle2 className="w-10 h-10 text-blue-600" />
+        </div>
+        <div className="px-4 py-1.5 text-xs font-bold uppercase tracking-wider card rounded-full w-fit mx-auto mb-4 bg-blue-100 text-blue-800 border border-blue-300">
+          Application Submitted Successfully
         </div>
         <h3 className="text-3xl md:text-4xl font-serif font-bold mb-4 text-slate-900">
           Cash Offer Application Received!
         </h3>
         <p className="text-lg md:text-xl text-slate-700 font-medium mb-6 leading-relaxed">
-          Thank you! Mel will review your property information and contact you to discuss your cash offer.
+          Thank you! Your application details have been successfully submitted to Mel at LanierSolutionsLLC@gmail.com. We will review your property information and contact you shortly to discuss your cash offer.
         </p>
         <div className="bg-slate-50 rounded-xl p-6 border border-slate-200 text-left mb-8">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">Direct Contact Information</p>
@@ -438,6 +544,7 @@ export default function CashOfferMultistepForm({
           type="button"
           onClick={() => {
             setIsSubmitted(false);
+            siteForm.reset();
             setStep(1);
             setData(INITIAL_DATA);
           }}
@@ -524,17 +631,20 @@ export default function CashOfferMultistepForm({
         </div>
       </div>
 
-      {/* Validation Warning */}
-      {validationError && (
+      {/* Validation & Submission Error Warning */}
+      {(validationError || siteForm.failed) && (
         <div className="mb-6 p-4 rounded-xl bg-destructive/10 border border-destructive/30 text-destructive text-sm flex items-center gap-2">
           <AlertTriangle className="w-5 h-5 flex-shrink-0" />
-          <span>{validationError}</span>
+          <span>{validationError || siteForm.error || "Application submission failed. Please try again or call Mel at 470-628-7800."}</span>
         </div>
       )}
 
       {/* Main Form Content Container */}
       <form onSubmit={handleSubmit} className="space-y-6">
         {siteForm.honeypot}
+        {Object.entries(getFormattedData()).map(([key, value]) => (
+          <input key={key} type="hidden" name={key} value={value} />
+        ))}
 
         <AnimatePresence mode="wait">
           <motion.div
@@ -1712,10 +1822,19 @@ export default function CashOfferMultistepForm({
             <button
               type="submit"
               disabled={siteForm.sending || siteForm.sent}
-              className="btn-primary px-9 py-3.5 rounded-xl text-base font-bold flex items-center gap-2 cursor-pointer bg-blue-600 text-white shadow-xl hover:bg-blue-700 disabled:opacity-50 border border-blue-400/30"
+              className="btn-primary px-9 py-3.5 rounded-xl text-base font-bold flex items-center gap-2 cursor-pointer bg-blue-600 text-white shadow-xl hover:bg-blue-700 disabled:opacity-50 border border-blue-400/30 transition-all"
             >
-              {siteForm.sending ? "Submitting Application..." : "SUBMIT FOR CASH OFFER"}
-              <CheckCircle2 className="w-5 h-5 text-white" />
+              {siteForm.sending ? (
+                <>
+                  <Loader2 className="w-5 h-5 animate-spin text-white" />
+                  <span>Submitting Application...</span>
+                </>
+              ) : (
+                <>
+                  <span>SUBMIT FOR CASH OFFER</span>
+                  <CheckCircle2 className="w-5 h-5 text-white" />
+                </>
+              )}
             </button>
           )}
         </div>
