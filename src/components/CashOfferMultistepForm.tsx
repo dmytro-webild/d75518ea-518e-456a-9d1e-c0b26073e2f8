@@ -352,7 +352,7 @@ export default function CashOfferMultistepForm({
       }
     }
     if (currentStep === 2 || currentStep === 10) {
-      if (data.owners.some((o) => !o.name.trim())) {
+      if (!data.owners || data.owners.length === 0 || data.owners.some((o) => !o.name.trim())) {
         setValidationError("Please enter the legal name for all owners in Step 2.");
         if (currentStep === 10) setStep(2);
         return false;
@@ -495,6 +495,7 @@ export default function CashOfferMultistepForm({
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (siteForm.sending || siteForm.sent) return;
     if (!validateStep(10)) return;
     const fields = getFormattedData();
     siteForm.submitFields(fields);
@@ -640,7 +641,7 @@ export default function CashOfferMultistepForm({
       )}
 
       {/* Main Form Content Container */}
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form noValidate onSubmit={handleSubmit} className="space-y-6">
         {siteForm.honeypot}
         {Object.entries(getFormattedData()).map(([key, value]) => (
           <input key={key} type="hidden" name={key} value={value} />
