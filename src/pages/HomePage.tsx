@@ -129,11 +129,7 @@ export default function HomePage() {
             rows: 1
           }}
           buttonText="Submit Inquiry to Mel"
-          footerText="Prefer to call or text right now?"
-          footerLink={{
-            text: "CALL OR TEXT MEL: 470-628-7800",
-            href: "tel:470-628-7800"
-          }}
+          footerText="Direct inquiries are reviewed promptly by Mel."
         />
       </div>
     </>

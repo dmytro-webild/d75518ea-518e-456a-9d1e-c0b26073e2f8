@@ -1,5 +1,5 @@
 import AppearOnScroll from "@/components/animation/AppearOnScroll";
-import { Phone, DollarSign, ShieldCheck, MapPin } from "lucide-react";
+import { ShieldCheck, MapPin } from "lucide-react";
 
 type FooterLink = {
   label: string;
@@ -42,34 +42,16 @@ const FooterBasic = ({
       <div className="w-full max-w-6xl px-6 mx-auto">
         {/* Prominent Call & Cash Offer CTA Banner */}
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 mb-12 flex flex-col md:flex-row items-center justify-between gap-6 backdrop-blur-md shadow-2xl">
-          <div className="space-y-2 text-center md:text-left">
+          <div className="space-y-2 text-center md:text-left max-w-2xl">
             <span className="text-xs font-bold uppercase tracking-wider text-blue-400 flex items-center justify-center md:justify-start gap-1.5">
               <MapPin className="w-4 h-4 text-blue-400" /> Serving North Georgia Homeowners
             </span>
             <h3 className="text-2xl md:text-3xl font-serif font-bold text-white">
               Ready to Sell Your Home for Cash?
             </h3>
-            <p className="text-sm text-slate-300 max-w-xl font-medium">
+            <p className="text-sm text-slate-300 font-medium">
               Any condition. No repairs, no cleaning, no listing fees, and no obligation. Choose your closing date.
             </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
-            <a
-              href="tel:470-628-7800"
-              className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 text-white text-base font-bold shadow-lg hover:bg-blue-700 transition-all text-center border border-blue-400/40"
-            >
-              <Phone className="w-5 h-5 text-white" />
-              <span>CALL OR TEXT MEL: 470-628-7800</span>
-            </a>
-
-            <a
-              href="#cash-offer"
-              className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-blue-900 text-base font-bold shadow-lg hover:bg-blue-50 transition-all text-center"
-            >
-              <DollarSign className="w-5 h-5 text-blue-700" />
-              <span>Get My Cash Offer</span>
-            </a>
           </div>
         </div>
 

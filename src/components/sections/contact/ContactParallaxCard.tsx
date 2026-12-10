@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useSiteForm } from "@/components/kit/submitForm";
-import { Phone, DollarSign, ShieldCheck, Send } from "lucide-react";
+import { Phone, ShieldCheck, Send } from "lucide-react";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -13,7 +13,7 @@ type ContactParallaxCardProps = {
   textarea?: { name: string; placeholder: string; rows?: number; required?: boolean };
   buttonText: string;
   footerText: string;
-  footerLink: { text: string; href: string; imageSrc?: string };
+  footerLink?: { text: string; href: string; imageSrc?: string };
   onSubmit?: (data: Record<string, string>) => void;
   successText?: string;
   sendingText?: string;
@@ -88,23 +88,6 @@ const ContactParallaxCard = ({
                 Have questions or prefer to talk directly? Reach out to Mel anytime or submit a quick inquiry below.
               </p>
             </div>
-
-            {/* Direct Contact Call Banner */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <a
-                href="tel:470-628-7800"
-                className="px-5 py-3 rounded-xl bg-blue-600 text-white text-sm md:text-base font-extrabold hover:bg-blue-700 transition-all flex items-center justify-center gap-2.5 shadow-lg border border-blue-500/20"
-              >
-                <Phone className="w-4 h-4 text-white" />
-                <span>CALL OR TEXT MEL: 470-628-7800</span>
-              </a>
-              <a
-                href="#cash-offer"
-                className="px-4 py-3 rounded-xl bg-slate-100 text-slate-800 text-xs md:text-sm font-bold hover:bg-slate-200 transition-all flex items-center justify-center gap-1.5 border border-slate-300"
-              >
-                <DollarSign className="w-4 h-4 text-blue-600" /> Cash Offer
-              </a>
-            </div>
           </div>
 
           {/* Horizontal Contact Form */}
@@ -163,16 +146,20 @@ const ContactParallaxCard = ({
           </form>
 
           {/* Form Footer */}
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-between border-t border-slate-200 pt-5 gap-3">
-            <p className="text-xs md:text-sm text-slate-600 font-medium">{footerText}</p>
-            <a
-              href={footerLink.href}
-              className="flex items-center gap-2 rounded-xl bg-blue-50 border border-blue-200 px-4 py-2 text-xs md:text-sm font-bold text-blue-700 hover:text-blue-900 hover:bg-blue-100 transition-colors"
-            >
-              <Phone className="w-4 h-4 text-blue-600" />
-              {footerLink.text}
-            </a>
-          </div>
+          {footerText && (
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-between border-t border-slate-200 pt-5 gap-3">
+              <p className="text-xs md:text-sm text-slate-600 font-medium">{footerText}</p>
+              {footerLink && (
+                <a
+                  href={footerLink.href}
+                  className="flex items-center gap-2 rounded-xl bg-blue-50 border border-blue-200 px-4 py-2 text-xs md:text-sm font-bold text-blue-700 hover:text-blue-900 hover:bg-blue-100 transition-colors"
+                >
+                  <Phone className="w-4 h-4 text-blue-600" />
+                  {footerLink.text}
+                </a>
+              )}
+            </div>
+          )}
 
           <p className="text-xs text-slate-500 mt-4 leading-relaxed font-medium">
             We Buy Homes Cash is a residential property acquisition company serving North Georgia, not a real estate listing company. Disclosures provided upon offer request.
