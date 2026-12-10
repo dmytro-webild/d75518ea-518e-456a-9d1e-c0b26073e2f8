@@ -33,11 +33,11 @@ const DURATION = 0.5;
 const EASE = "power2.inOut";
 
 const DEFAULT_ITEMS: PreviewItem[] = [
-  { title: "Harbor House", location: "Lisbon", year: "2025", services: "Branding", imageSrc: "https://images.pexels.com/photos/1179863/pexels-photo-1179863.jpeg?auto=compress&cs=tinysrgb&w=1200" },
-  { title: "Northwind", location: "Oslo", year: "2025", services: "Web design", imageSrc: "https://images.pexels.com/photos/10499488/pexels-photo-10499488.jpeg?auto=compress&cs=tinysrgb&w=1200" },
-  { title: "Atlas Studio", location: "Berlin", year: "2024", services: "Identity", imageSrc: "https://images.pexels.com/photos/10923534/pexels-photo-10923534.jpeg?auto=compress&cs=tinysrgb&w=1200" },
-  { title: "Verde Cafe", location: "Porto", year: "2024", services: "Packaging", imageSrc: "https://images.pexels.com/photos/11979193/pexels-photo-11979193.jpeg?auto=compress&cs=tinysrgb&w=1200" },
-  { title: "Summit Labs", location: "Zurich", year: "2023", services: "Product", imageSrc: "https://images.pexels.com/photos/12010421/pexels-photo-12010421.jpeg?auto=compress&cs=tinysrgb&w=1200" },
+  { title: "Harbor House", location: "Lisbon", year: "2025", services: "Branding", imageSrc: "https://images.pexels.com/photos/1179863/pexels-photo-1179863.jpeg?auto=compress&cs=tinysrgb&w=1200&_wi=4" },
+  { title: "Northwind", location: "Oslo", year: "2025", services: "Web design", imageSrc: "https://images.pexels.com/photos/10499488/pexels-photo-10499488.jpeg?auto=compress&cs=tinysrgb&w=1200&_wi=8" },
+  { title: "Atlas Studio", location: "Berlin", year: "2024", services: "Identity", imageSrc: "https://images.pexels.com/photos/10923534/pexels-photo-10923534.jpeg?auto=compress&cs=tinysrgb&w=1200&_wi=4" },
+  { title: "Verde Cafe", location: "Porto", year: "2024", services: "Packaging", imageSrc: "https://images.pexels.com/photos/11979193/pexels-photo-11979193.jpeg?auto=compress&cs=tinysrgb&w=1200&_wi=4" },
+  { title: "Summit Labs", location: "Zurich", year: "2023", services: "Product", imageSrc: "https://images.pexels.com/photos/12010421/pexels-photo-12010421.jpeg?auto=compress&cs=tinysrgb&w=1200&_wi=2" },
 ];
 
 const ProjectRowsPreview = ({ items = DEFAULT_ITEMS,headers = ["Name", "Location", "Year", "Services"], className = "", initialActive, showMeta = true, showIndex = false, showArrow = false }: ProjectRowsPreviewProps) => {
