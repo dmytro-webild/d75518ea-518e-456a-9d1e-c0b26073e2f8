@@ -1,0 +1,107 @@
+.scroll-ruler {
+  --scroll-ruler-color: #f2f2f2;
+  --scroll-ruler-accent: #ff5a36;
+  z-index: 50;
+  color: var(--scroll-ruler-color);
+  padding-left: 1.25em;
+  padding-right: 2.5em;
+  position: fixed;
+  top: 20svh;
+  bottom: 20svh;
+  left: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  transition: opacity 0.6s ease;
+}
+
+.scroll-ruler[data-scroll-ruler-status="idle"] {
+  opacity: 0.4;
+}
+
+.scroll-ruler__list {
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: 100%;
+  display: flex;
+}
+
+.scroll-ruler__tick {
+  opacity: 0.3;
+  transform-origin: 0%;
+  background-color: currentColor;
+  width: 0.75em;
+  height: 1px;
+  transition: opacity 0.5s ease, background-color 0.5s ease;
+}
+
+.scroll-ruler__tick[data-scroll-ruler-size="mid"] {
+  width: 1.125em;
+}
+
+.scroll-ruler__tick[data-scroll-ruler-size="major"] {
+  width: 1.5em;
+}
+
+.scroll-ruler__tick[data-scroll-ruler-status="passed"] {
+  opacity: 0.9;
+}
+
+.scroll-ruler__tick[data-scroll-ruler-status="current"] {
+  opacity: 1;
+  background-color: var(--scroll-ruler-accent);
+}
+
+.scroll-ruler__labels {
+  pointer-events: none;
+  position: absolute;
+  inset: 0%;
+}
+
+.scroll-ruler__label {
+  pointer-events: auto;
+  opacity: 0.45;
+  color: inherit;
+  white-space: nowrap;
+  background-color: transparent;
+  border-style: none;
+  padding: 0.375em 0.5em;
+  font-family: "Haffer Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875em;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  position: absolute;
+  top: 0;
+  left: 4.25em;
+  cursor: pointer;
+  transition: color 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-ruler__label:hover {
+  opacity: 1;
+}
+
+.scroll-ruler__label:focus-visible {
+  opacity: 1;
+  outline: 1px solid currentColor;
+  outline-offset: 0.125em;
+}
+
+.scroll-ruler__label[data-scroll-ruler-status="active"] {
+  opacity: 1;
+  color: var(--scroll-ruler-accent);
+}
+
+@media (max-width: 767px) {
+  .scroll-ruler__labels {
+    display: none;
+  }
+}
+
+.scroll-ruler--inline {
+  position: absolute;
+  top: 20%;
+  bottom: 20%;
+}

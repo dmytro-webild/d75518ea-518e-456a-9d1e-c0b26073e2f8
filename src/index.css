@@ -1,0 +1,134 @@
+@import url("https://fonts.cdnfonts.com/css/argon-2");
+@import "tailwindcss";
+@import "./styles/animations.css";
+@import "./styles/masks.css";
+
+:root {
+  --primary-cta: #1a1a1a;
+  --primary-cta-text: #faf8f5;
+  --secondary-cta: #f0ece6;
+  --secondary-cta-text: #1a1a1a;
+  --background-accent: #f0ece6;
+
+  --background: #faf8f5;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: var(--primary-cta);
+  --primary-foreground: var(--primary-cta-text);
+  --secondary: var(--secondary-cta);
+  --secondary-foreground: var(--secondary-cta-text);
+  --muted: oklch(0.97 0 89.88);
+  --muted-foreground: oklch(0.2178 0 89.88);
+  --accent: #c9a96e;
+  --accent-foreground: oklch(0.2178 0 89.88);
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: oklch(0.8884 0.004 79.69);
+  --input: oklch(0.8884 0.004 79.69);
+  --ring: var(--primary-cta);
+  --radius: 0.75rem;
+
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: "Inter Tight", sans-serif;
+  --font-serif: "Argon", sans-serif;
+  --font-tight: "Inter Tight", sans-serif;
+  --font-mono: monospace;
+
+  --radius: var(--radius);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    outline-color: color-mix(in srgb, var(--color-ring) 50%, transparent);
+  }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(26, 26, 26, 0.15) rgba(0, 0, 0, 0);
+}
+
+html {
+  overscroll-behavior: none;
+  overscroll-behavior-y: none;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: "Inter Tight", sans-serif;
+  position: relative;
+  min-height: 100vh;
+  overscroll-behavior: none;
+  overscroll-behavior-y: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Argon", sans-serif;
+}
+
+.card {
+  backdrop-filter: blur(8px);
+  background: linear-gradient(to bottom right, color-mix(in srgb, var(--color-card) 90%, transparent), color-mix(in srgb, var(--color-card) 70%, transparent));
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+  border: 1px solid color-mix(in srgb, var(--color-foreground) 8%, transparent);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: var(--color-secondary);
+  box-shadow: none;
+  border: none;
+}
+
+.btn-primary,
+.btn-secondary,
+button.card {
+  min-height: 3rem;
+  min-width: 3rem;
+}
+
+.font-semibold,
+.font-medium {
+  font-weight: 400 !important;
+}

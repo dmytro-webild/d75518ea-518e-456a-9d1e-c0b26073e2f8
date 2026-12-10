@@ -1,0 +1,17 @@
+.marker-reveal [data-highlight-marker-reveal] {
+  visibility: hidden;
+}
+
+.marker-reveal [data-highlight-marker-reveal] .highlight-marker-line {
+  width: auto;
+  display: inline-block !important;
+  margin: -0.055em 0 -0.205em;
+  padding-bottom: 0.15em;
+}
+
+.marker-reveal .highlight-marker-bar {
+  position: absolute;
+  inset: -0.055em 0px;
+  z-index: 1;
+  pointer-events: none;
+}

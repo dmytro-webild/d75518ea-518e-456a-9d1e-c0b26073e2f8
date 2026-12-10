@@ -1,0 +1,16 @@
+@keyframes stacking-cards-3d-away {
+  to {
+    transform: perspective(60em) rotateX(25deg) scale(0.85);
+    filter: brightness(0.45);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stacking-cards-3d [data-stack-away] {
+      animation: stacking-cards-3d-away linear forwards;
+      animation-timeline: --stacking-cards-3d;
+      animation-range: exit-crossing calc(var(--stack-i) * var(--stack-row) - 100svh) exit-crossing calc(var(--stack-i) * var(--stack-row) - var(--stack-top));
+    }
+  }
+}
