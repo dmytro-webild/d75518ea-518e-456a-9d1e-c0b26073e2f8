@@ -412,25 +412,25 @@ export default function CashOfferMultistepForm({
 
   if (isSubmitted || siteForm.sent) {
     return (
-      <div className="card rounded-2xl p-8 md:p-12 text-center max-w-2xl mx-auto border border-accent/30 bg-card text-card-foreground shadow-2xl">
-        <div className="w-16 h-16 rounded-full bg-accent/20 text-accent mx-auto flex items-center justify-center mb-6">
-          <CheckCircle2 className="w-10 h-10" />
+      <div className="card rounded-2xl p-8 md:p-12 text-center max-w-2xl mx-auto border border-blue-200 bg-white text-slate-900 shadow-2xl">
+        <div className="w-16 h-16 rounded-full bg-blue-100 text-blue-700 mx-auto flex items-center justify-center mb-6">
+          <CheckCircle2 className="w-10 h-10 text-blue-600" />
         </div>
-        <h3 className="text-3xl md:text-4xl font-serif font-bold mb-4">
+        <h3 className="text-3xl md:text-4xl font-serif font-bold mb-4 text-slate-900">
           Cash Offer Application Received!
         </h3>
-        <p className="text-lg md:text-xl text-foreground/90 font-medium mb-6 leading-relaxed">
+        <p className="text-lg md:text-xl text-slate-700 font-medium mb-6 leading-relaxed">
           Thank you! Mel will review your property information and contact you to discuss your cash offer.
         </p>
-        <div className="bg-secondary/60 rounded-xl p-6 border border-foreground/10 text-left mb-8">
-          <p className="text-xs font-semibold uppercase tracking-wider text-accent mb-2">Direct Contact Information</p>
-          <p className="text-lg font-bold text-foreground flex items-center gap-2">
-            <Phone className="w-5 h-5 text-accent" />
-            <a href="tel:470-628-7800" className="hover:underline text-accent">
+        <div className="bg-slate-50 rounded-xl p-6 border border-slate-200 text-left mb-8">
+          <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">Direct Contact Information</p>
+          <p className="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <Phone className="w-5 h-5 text-blue-600" />
+            <a href="tel:470-628-7800" className="hover:underline text-blue-700 font-extrabold">
               CALL OR TEXT MEL: 470-628-7800
             </a>
           </p>
-          <p className="text-xs text-foreground/70 mt-2">
+          <p className="text-xs text-slate-600 mt-2 font-medium">
             Serving North Georgia property owners with fair cash offers, flexible closing dates, and zero obligation.
           </p>
         </div>
@@ -441,7 +441,7 @@ export default function CashOfferMultistepForm({
             setStep(1);
             setData(INITIAL_DATA);
           }}
-          className="btn-secondary px-8 py-3 text-sm font-semibold rounded-lg cursor-pointer"
+          className="btn-secondary px-8 py-3 text-sm font-bold rounded-lg cursor-pointer bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100"
         >
           Submit Another Property
         </button>
@@ -450,25 +450,25 @@ export default function CashOfferMultistepForm({
   }
 
   return (
-    <div className={`w-full max-w-4xl mx-auto bg-card rounded-2xl border border-foreground/10 shadow-xl overflow-hidden ${compact ? 'p-4 md:p-6' : 'p-6 md:p-10'}`}>
+    <div className={`w-full max-w-4xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden ${compact ? 'p-4 md:p-6' : 'p-6 md:p-10'}`}>
       {/* Phone Header Banner */}
-      <div className="bg-primary text-primary-foreground p-4 rounded-xl mb-6 flex flex-wrap items-center justify-between gap-3 shadow-md">
+      <div className="bg-slate-900 text-white p-4 rounded-xl mb-6 flex flex-wrap items-center justify-between gap-3 shadow-md border border-slate-800">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-accent/20 text-accent flex items-center justify-center font-bold">
+          <div className="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">
             Mel
           </div>
           <div>
-            <span className="text-xs uppercase tracking-wider text-accent font-semibold block">Need Immediate Assistance?</span>
+            <span className="text-xs uppercase tracking-wider text-blue-400 font-bold block">Need Immediate Assistance?</span>
             <a
               href="tel:470-628-7800"
-              className="text-lg md:text-xl font-bold tracking-tight text-primary-foreground hover:text-accent transition-colors flex items-center gap-1.5"
+              className="text-lg md:text-xl font-bold tracking-tight text-white hover:text-blue-300 transition-colors flex items-center gap-1.5"
             >
-              <Phone className="w-4 h-4 text-accent" />
+              <Phone className="w-4 h-4 text-blue-400" />
               CALL OR TEXT MEL: 470-628-7800
             </a>
           </div>
         </div>
-        <span className="text-xs px-3 py-1 bg-white/10 rounded-full text-primary-foreground/80">
+        <span className="text-xs px-3 py-1 bg-blue-600/30 border border-blue-400/40 rounded-full text-blue-200 font-semibold">
           North Georgia Acquisitions
         </span>
       </div>
@@ -476,16 +476,16 @@ export default function CashOfferMultistepForm({
       {/* Progress Bar & Indicators */}
       <div className="mb-8">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-accent">
+          <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
             Step {step} of 10 — {stepsList[step - 1].title}
           </span>
-          <span className="text-xs font-mono text-foreground/60">
+          <span className="text-xs font-mono font-semibold text-slate-600">
             {Math.round((step / 10) * 100)}% Completed
           </span>
         </div>
-        <div className="w-full h-2.5 bg-secondary rounded-full overflow-hidden mb-6">
+        <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-6 border border-slate-200">
           <motion.div
-            className="h-full bg-accent rounded-full"
+            className="h-full bg-blue-600 rounded-full"
             initial={false}
             animate={{ width: `${(step / 10) * 100}%` }}
             transition={{ duration: 0.3 }}
@@ -507,12 +507,12 @@ export default function CashOfferMultistepForm({
                     setStep(s.num);
                   }
                 }}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all ${
                   isCurrent
-                    ? "bg-primary text-primary-foreground shadow-sm"
+                    ? "bg-blue-600 text-white shadow-md"
                     : isDone
-                    ? "bg-accent/15 text-accent hover:bg-accent/25"
-                    : "bg-secondary text-foreground/50 opacity-70"
+                    ? "bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100"
+                    : "bg-slate-100 text-slate-500 opacity-70"
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -1704,7 +1704,7 @@ export default function CashOfferMultistepForm({
             <button
               type="button"
               onClick={nextStep}
-              className="btn-primary px-7 py-3 rounded-lg text-sm font-semibold flex items-center gap-2 cursor-pointer bg-primary text-primary-foreground shadow-md hover:opacity-95"
+              className="btn-primary px-7 py-3 rounded-lg text-sm font-bold flex items-center gap-2 cursor-pointer bg-blue-600 text-white shadow-md hover:bg-blue-700 transition-all border border-blue-400/30"
             >
               Next Step <ChevronRight className="w-4 h-4" />
             </button>
@@ -1712,10 +1712,10 @@ export default function CashOfferMultistepForm({
             <button
               type="submit"
               disabled={siteForm.sending || siteForm.sent}
-              className="btn-primary px-9 py-3.5 rounded-xl text-base font-bold flex items-center gap-2 cursor-pointer bg-accent text-accent-foreground shadow-xl hover:opacity-95 disabled:opacity-50"
+              className="btn-primary px-9 py-3.5 rounded-xl text-base font-bold flex items-center gap-2 cursor-pointer bg-blue-600 text-white shadow-xl hover:bg-blue-700 disabled:opacity-50 border border-blue-400/30"
             >
               {siteForm.sending ? "Submitting Application..." : "SUBMIT FOR CASH OFFER"}
-              <CheckCircle2 className="w-5 h-5" />
+              <CheckCircle2 className="w-5 h-5 text-white" />
             </button>
           )}
         </div>

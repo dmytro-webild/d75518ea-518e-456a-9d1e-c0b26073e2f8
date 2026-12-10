@@ -40,21 +40,21 @@ export default function CashOfferModal() {
   return (
     <>
       {/* Floating Call & Cash Offer Action Bar at bottom of screen */}
-      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-90 flex items-center gap-2 p-2 rounded-full bg-foreground/95 text-background shadow-2xl backdrop-blur-lg border border-white/20 max-w-[95vw]">
+      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-90 flex items-center gap-2 p-2 rounded-full bg-slate-900/95 text-white shadow-2xl backdrop-blur-lg border border-slate-700 max-w-[95vw]">
         <a
           href="tel:470-628-7800"
-          className="flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-accent-foreground font-bold text-xs sm:text-sm hover:opacity-95 transition-all whitespace-nowrap"
+          className="flex items-center gap-2 px-4 py-2 rounded-full bg-blue-600 text-white font-bold text-xs sm:text-sm hover:bg-blue-700 transition-all whitespace-nowrap shadow-md"
         >
-          <Phone className="w-4 h-4" />
+          <Phone className="w-4 h-4 text-white" />
           <span>CALL OR TEXT MEL: 470-628-7800</span>
         </a>
 
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-primary-foreground font-semibold text-xs sm:text-sm hover:opacity-90 transition-all cursor-pointer whitespace-nowrap"
+          className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-800 text-white font-bold text-xs sm:text-sm hover:bg-slate-700 transition-all cursor-pointer whitespace-nowrap border border-slate-600"
         >
-          <DollarSign className="w-4 h-4 text-accent" />
+          <DollarSign className="w-4 h-4 text-blue-400" />
           <span>Get My Cash Offer</span>
         </button>
       </div>

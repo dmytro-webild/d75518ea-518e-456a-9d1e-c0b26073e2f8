@@ -106,7 +106,7 @@ const HeroVideoScroll = ({
       <AnimatePresence>
         {showLoader && (
           <motion.div
-            className="fixed inset-0 z-1001 flex flex-col items-center justify-center bg-foreground"
+            className="fixed inset-0 z-1001 flex flex-col items-center justify-center bg-slate-950"
             exit={{ opacity: 0 }}
             transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
           >
@@ -119,11 +119,11 @@ const HeroVideoScroll = ({
               }}
             >
               <div className="relative">
-                <span className="text-base md:text-lg 2xl:text-xl font-serif font-bold tracking-tight text-background/20">
+                <span className="text-base md:text-lg 2xl:text-xl font-serif font-bold tracking-tight text-white/30">
                   {tag}
                 </span>
                 <motion.span
-                  className="absolute inset-0 text-base md:text-lg 2xl:text-xl font-serif font-bold tracking-tight text-background"
+                  className="absolute inset-0 text-base md:text-lg 2xl:text-xl font-serif font-bold tracking-tight text-white"
                   initial={{ clipPath: "inset(0% 100% 0% 0%)" }}
                   animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
                   transition={{ duration: 2, ease: [0.76, 0, 0.24, 1] }}
@@ -132,9 +132,9 @@ const HeroVideoScroll = ({
                 </motion.span>
               </div>
 
-              <div className="w-48 h-0.5 bg-background/20 rounded-full overflow-hidden">
+              <div className="w-48 h-1 bg-white/20 rounded-full overflow-hidden">
                 <motion.div
-                  className="h-full bg-accent rounded-full"
+                  className="h-full bg-blue-500 rounded-full"
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: isVideoLoaded ? 1 : 0.9 }}
                   style={{ originX: 0 }}
@@ -172,12 +172,7 @@ const HeroVideoScroll = ({
           )}
 
           <div
-            className="absolute inset-0 bg-black/60"
-            aria-hidden="true"
-          />
-
-          <div
-            className="absolute z-10 left-0 top-0 w-[150vw] h-[150vw] -translate-x-1/2 -translate-y-1/2 backdrop-blur-sm mask-[radial-gradient(circle,black_20%,transparent_70%)]"
+            className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/50 to-slate-900/30"
             aria-hidden="true"
           />
 
@@ -188,7 +183,7 @@ const HeroVideoScroll = ({
             transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="flex flex-col gap-4 w-full md:w-8/10 lg:w-7/10 xl:w-6/10">
-              <div className="px-3 py-1 mb-1 text-xs md:text-sm card rounded-md w-fit bg-white/10 text-accent font-semibold tracking-wide border border-accent/30 backdrop-blur-md">
+              <div className="px-3.5 py-1.5 mb-1 text-xs md:text-sm card rounded-md w-fit bg-blue-900/80 text-blue-200 font-bold tracking-wide border border-blue-400/40 backdrop-blur-md">
                 <p>{tag}</p>
               </div>
 
@@ -203,10 +198,10 @@ const HeroVideoScroll = ({
                 text={description}
                 variant={textAnimation}
                 tag="p"
-                className="text-lg md:text-2xl text-accent font-semibold leading-snug text-balance"
+                className="text-lg md:text-2xl text-blue-200 font-bold leading-snug text-balance"
               />
 
-              <p className="text-sm md:text-base text-white/80 leading-relaxed font-normal">
+              <p className="text-sm md:text-base text-slate-100 leading-relaxed font-medium">
                 Residential property acquisition company serving North Georgia. Direct buyers — not a real estate listing agency. No commissions, no repairs, no cleaning required.
               </p>
 
@@ -214,25 +209,25 @@ const HeroVideoScroll = ({
               <div className="flex flex-wrap items-center gap-3 mt-3">
                 <a
                   href={primaryButton.href}
-                  className="flex items-center gap-2 h-12 px-7 text-base font-bold rounded-xl cursor-pointer btn-primary bg-accent text-accent-foreground shadow-xl hover:opacity-95 transition-all"
+                  className="flex items-center gap-2 h-12 px-7 text-base font-bold rounded-xl cursor-pointer bg-blue-600 text-white shadow-xl hover:bg-blue-700 transition-all border border-blue-400/30"
                 >
-                  <DollarSign className="w-5 h-5" />
+                  <DollarSign className="w-5 h-5 text-white" />
                   <span>{primaryButton.text}</span>
                 </a>
 
                 {secondaryButton && (
                   <a
                     href={secondaryButton.href}
-                    className="flex items-center gap-2 h-12 px-6 text-base font-bold rounded-xl cursor-pointer btn-secondary bg-white/20 border border-white/30 text-white backdrop-blur-md hover:bg-white/30 transition-all"
+                    className="flex items-center gap-2 h-12 px-6 text-base font-bold rounded-xl cursor-pointer bg-white text-blue-900 border border-white shadow-xl hover:bg-blue-50 transition-all"
                   >
-                    <Phone className="w-5 h-5 text-accent" />
+                    <Phone className="w-5 h-5 text-blue-700" />
                     <span>{secondaryButton.text}</span>
                   </a>
                 )}
               </div>
 
-              <div className="flex items-center gap-2 text-xs text-white/70 pt-2">
-                <ShieldCheck className="w-4 h-4 text-accent" />
+              <div className="flex items-center gap-2 text-xs text-blue-200 font-semibold pt-2">
+                <ShieldCheck className="w-4 h-4 text-blue-400" />
                 <span>Investor partnerships & contract assignment options available</span>
               </div>
 

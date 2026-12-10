@@ -29,7 +29,7 @@ const AboutTextFill = ({
         <div className="flex flex-col items-center gap-4 text-center">
           {tag && (
             <AppearOnScroll variant="fade">
-              <div className="px-4 py-1.5 text-xs font-semibold uppercase tracking-wider card rounded-full w-fit bg-accent/15 text-accent border border-accent/30">
+              <div className="px-4 py-1.5 text-xs font-bold uppercase tracking-wider card rounded-full w-fit bg-blue-100 text-blue-800 border border-blue-300">
                 <p>{tag}</p>
               </div>
             </AppearOnScroll>
@@ -38,7 +38,7 @@ const AboutTextFill = ({
           <TextColorFillOnScroll
             text={title}
             tag="h2"
-            className="md:max-w-8/10 mx-auto text-3xl md:text-5xl 2xl:text-6xl leading-[1.15] font-serif font-bold text-center text-balance"
+            className="md:max-w-8/10 mx-auto text-3xl md:text-5xl 2xl:text-6xl leading-[1.15] font-serif font-bold text-center text-balance text-slate-900"
           />
 
           {description && (
@@ -46,22 +46,22 @@ const AboutTextFill = ({
               text={description}
               variant={textAnimation}
               tag="p"
-              className="md:max-w-7/10 text-base md:text-xl leading-relaxed text-center text-foreground/80 text-balance"
+              className="md:max-w-7/10 text-base md:text-xl leading-relaxed text-center text-slate-700 text-balance font-medium"
             />
           )}
 
           {/* North Georgia Acquisition & Disclosure Box */}
           <AppearOnScroll variant="slide-up" delay={0.1} className="w-full max-w-3xl">
-            <div className="bg-card rounded-2xl p-6 border border-foreground/10 text-left shadow-lg space-y-3">
-              <div className="flex items-center gap-2 text-accent font-bold text-sm uppercase tracking-wide">
-                <MapPin className="w-4 h-4" />
+            <div className="bg-white rounded-2xl p-6 border border-slate-200 text-left shadow-xl space-y-3">
+              <div className="flex items-center gap-2 text-blue-700 font-bold text-sm uppercase tracking-wide">
+                <MapPin className="w-4 h-4 text-blue-600" />
                 <span>North Georgia Property Acquisitions</span>
               </div>
-              <p className="text-sm text-foreground/90 leading-relaxed font-medium">
+              <p className="text-sm text-slate-800 leading-relaxed font-medium">
                 We are a residential property acquisition company serving North Georgia, <strong>not a real estate listing company</strong>. We buy homes directly for cash in Fulton, Gwinnett, Cobb, DeKalb, Cherokee, Forsyth, Hall, Paulding, Bartow, and surrounding counties.
               </p>
-              <div className="pt-2 border-t border-foreground/10 flex items-start gap-2 text-xs text-foreground/70">
-                <ShieldCheck className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+              <div className="pt-2 border-t border-slate-150 flex items-start gap-2 text-xs text-slate-600 font-medium">
+                <ShieldCheck className="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" />
                 <span>
                   <strong>Disclosure:</strong> We work directly with sellers and appropriately disclose potential investor partnerships and contract assignments to ensure seamless cash closings tailored to your timeline.
                 </span>
@@ -75,18 +75,18 @@ const AboutTextFill = ({
                 {primaryButton && (
                   <a
                     href={primaryButton.href}
-                    className="flex items-center gap-2 h-12 px-7 text-sm font-bold rounded-xl cursor-pointer btn-primary bg-primary text-primary-foreground shadow-lg hover:opacity-95"
+                    className="flex items-center gap-2 h-12 px-7 text-sm font-bold rounded-xl cursor-pointer bg-blue-600 text-white shadow-lg hover:bg-blue-700 transition-all"
                   >
-                    <DollarSign className="w-4 h-4 text-accent" />
+                    <DollarSign className="w-4 h-4 text-white" />
                     <span>{primaryButton.text}</span>
                   </a>
                 )}
                 {secondaryButton && (
                   <a
                     href={secondaryButton.href}
-                    className="flex items-center gap-2 h-12 px-6 text-sm font-bold rounded-xl cursor-pointer btn-secondary bg-accent text-accent-foreground shadow-lg hover:opacity-95"
+                    className="flex items-center gap-2 h-12 px-6 text-sm font-bold rounded-xl cursor-pointer bg-blue-600 text-white shadow-lg hover:bg-blue-700 transition-all"
                   >
-                    <Phone className="w-4 h-4" />
+                    <Phone className="w-4 h-4 text-white" />
                     <span>{secondaryButton.text}</span>
                   </a>
                 )}

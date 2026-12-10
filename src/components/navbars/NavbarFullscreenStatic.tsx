@@ -81,37 +81,37 @@ const NavbarFullscreenStatic = ({
           <a
             href={`tel:${phone.replace(/\D/g, "")}`}
             className={cn(
-              "hidden sm:flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold transition-all border",
+              "hidden sm:flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold transition-all border shadow-md",
               menuOpen
-                ? "text-background border-background/30 hover:bg-background/10"
-                : "text-white bg-black/40 border-white/20 hover:bg-black/60 backdrop-blur-md"
+                ? "text-white border-white/30 hover:bg-white/10"
+                : "text-white bg-slate-900/80 border-white/30 hover:bg-slate-900 backdrop-blur-md"
             )}
           >
-            <Phone className="w-4 h-4 text-accent" />
+            <Phone className="w-4 h-4 text-blue-300" />
             <span>CALL OR TEXT MEL: {phone}</span>
           </a>
 
           <a
             href={ctaButton.href}
-            className="flex items-center gap-1.5 justify-center h-10 px-5 text-sm font-semibold rounded-lg cursor-pointer btn-primary bg-primary text-primary-foreground shadow-lg hover:opacity-95"
+            className="flex items-center gap-1.5 justify-center h-10 px-5 text-sm font-bold rounded-lg cursor-pointer btn-primary bg-blue-600 text-white shadow-lg hover:bg-blue-700"
           >
-            <DollarSign className="w-4 h-4 text-accent" />
+            <DollarSign className="w-4 h-4 text-white" />
             <span>{ctaButton.text}</span>
           </a>
 
           <div
-            className="relative flex items-center justify-center size-10 rounded-lg cursor-pointer bg-primary text-primary-foreground"
+            className="relative flex items-center justify-center size-10 rounded-lg cursor-pointer bg-blue-600 text-white shadow-md hover:bg-blue-700 transition-colors"
             onClick={() => setMenuOpen(!menuOpen)}
           >
             <span
               className={cn(
-                "absolute w-4 h-0.5 bg-primary-foreground transition-all duration-300",
+                "absolute w-4 h-0.5 bg-white transition-all duration-300",
                 menuOpen ? "rotate-45" : "-translate-y-1"
               )}
             />
             <span
               className={cn(
-                "absolute w-4 h-0.5 bg-primary-foreground transition-all duration-300",
+                "absolute w-4 h-0.5 bg-white transition-all duration-300",
                 menuOpen ? "-rotate-45" : "translate-y-1"
               )}
             />
@@ -120,7 +120,7 @@ const NavbarFullscreenStatic = ({
       </div>
 
       <div
-        className="fixed inset-0 flex flex-col items-center justify-center bg-foreground pointer-events-auto transition-[clip-path] duration-700 ease-[cubic-bezier(0.9,0,0.1,1)]"
+        className="fixed inset-0 flex flex-col items-center justify-center bg-slate-950 pointer-events-auto transition-[clip-path] duration-700 ease-[cubic-bezier(0.9,0,0.1,1)]"
         style={{
           clipPath: menuOpen
             ? "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)"
@@ -130,9 +130,9 @@ const NavbarFullscreenStatic = ({
         <div className="flex flex-col items-center">
           <a
             href={`tel:${phone.replace(/\D/g, "")}`}
-            className="mb-8 px-6 py-3 rounded-full bg-accent/20 border border-accent/40 text-accent text-xl md:text-2xl font-bold flex items-center gap-2 hover:bg-accent/30 transition-all"
+            className="mb-8 px-6 py-3.5 rounded-full bg-blue-600 border border-blue-400 text-white text-xl md:text-2xl font-bold flex items-center gap-2.5 hover:bg-blue-700 transition-all shadow-2xl"
           >
-            <Phone className="w-6 h-6" />
+            <Phone className="w-6 h-6 text-white" />
             <span>CALL OR TEXT MEL: {phone}</span>
           </a>
 
@@ -150,16 +150,16 @@ const NavbarFullscreenStatic = ({
                     : `${(navItems.length - 1 - index) * 0.05}s`
                 }}
               >
-                <span className="text-4xl md:text-7xl font-serif font-semibold text-background group-hover:ml-4 transition-[margin] duration-300">
+                <span className="text-4xl md:text-7xl font-serif font-bold text-white group-hover:ml-4 transition-[margin] duration-300">
                   {item.name}
                 </span>
                 <ArrowUpRight
-                  className="h-10 md:h-16 w-auto text-accent group-hover:rotate-45 group-hover:mr-4 transition-all duration-300"
+                  className="h-10 md:h-16 w-auto text-blue-400 group-hover:rotate-45 group-hover:mr-4 transition-all duration-300"
                   strokeWidth={1.5}
                 />
               </a>
               {index < navItems.length - 1 && (
-                <div className="h-px bg-background/20" />
+                <div className="h-px bg-white/20" />
               )}
             </div>
           ))}
