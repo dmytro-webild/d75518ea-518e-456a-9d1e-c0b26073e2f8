@@ -109,7 +109,6 @@ export default function HomePage() {
       <div id="contact" data-webild-section="ContactParallaxCard" data-webild-section-id="ContactParallaxCard-1" data-section="contact">
         <ContactParallaxCard
           title="Contact Mel Direct"
-          imageSrc="https://img.b2bpic.net/free-photo/research-analyst-having-conversation-phone-call-office-talking-manager-about-business-project-with-charts-graphs-sales-consultant-using-smartphone-chat-about-statistics_482257-46097.jpg"
           inputs={[
             {
               name: "name",
@@ -127,14 +126,13 @@ export default function HomePage() {
           textarea={{
             name: "message",
             placeholder: "Tell Mel about your North Georgia property or situation...",
-            rows: 4
+            rows: 1
           }}
           buttonText="Submit Inquiry to Mel"
           footerText="Prefer to call or text right now?"
           footerLink={{
             text: "CALL OR TEXT MEL: 470-628-7800",
-            href: "tel:470-628-7800",
-            imageSrc: "https://storage.googleapis.com/webild/default/templates/luxury-real-estate/avatar-1600.webp"
+            href: "tel:470-628-7800"
           }}
         />
       </div>
