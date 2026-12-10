@@ -11,7 +11,7 @@ export default function HomePage() {
       <div id="hero" data-webild-section="HeroVideoScroll" data-webild-section-id="HeroVideoScroll-1" data-section="hero">
         <HeroVideoScroll
           textAnimation="fade"
-          videoSrc="https://storage.googleapis.com/webild/default/templates/luxury-real-estate/hero.mp4"
+          videoSrc="https://videos.pexels.com/video-files/8293007/8293007-hd_1280_720_30fps.mp4"
           tag="North Georgia Property Acquisition Company"
           title="We Buy Homes for Cash."
           description="Any Condition. Flexible Closing. No Obligation."
@@ -53,7 +53,7 @@ export default function HomePage() {
           tag="North Georgia Residential Property Acquisitions"
           title="Fair cash offers for North Georgia homeowners, on your terms."
           description="We Buy Homes Cash is a residential property acquisition company serving Fulton, Gwinnett, Cobb, DeKalb, Cherokee, Forsyth, Hall, Paulding, Bartow, and surrounding North Georgia counties. We are direct property buyers, not a real estate listing agency."
-          imageSrc="https://storage.googleapis.com/webild/default/templates/luxury-real-estate/statement-1600.webp"
+          imageSrc="https://img.b2bpic.net/free-photo/positive-business-partners-finishing-meeting-with-handshake_1262-18020.jpg"
           primaryButton={{
             text: "Get My Cash Offer",
             href: "#cash-offer"
@@ -75,7 +75,7 @@ export default function HomePage() {
             {
               title: "Any Condition — No Repairs Needed",
               description: "Roof leaks, outdated interiors, foundation issues, or deferred maintenance. You don't have to clean or fix a single thing.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/luxury-real-estate/villa-serena-1600.webp"
+              imageSrc: "https://img.b2bpic.net/free-photo/ruined-building-russian-s-war-ukraine_23-2149437823.jpg"
             },
             {
               title: "Inherited & Probate Properties",
@@ -85,22 +85,22 @@ export default function HomePage() {
             {
               title: "Foreclosure & Debt Relief",
               description: "Behind on mortgage payments or facing tax auctions? We move fast to help resolve debt and preserve equity.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/luxury-real-estate/villa-andalucia-1600.webp"
+              imageSrc: "https://img.b2bpic.net/free-photo/couple-managing-budget-together-kitchen_273609-4833.jpg"
             },
             {
               title: "Tired Landlord & Tenant Solutions",
               description: "Tired of managing bad tenants, eviction hassles, or non-paying renters? We buy tenant-occupied homes as-is.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/luxury-real-estate/the-meridian-1600.webp"
+              imageSrc: "https://img.b2bpic.net/free-photo/desperate-frustrated-adult-worrying-about-eviction-notice-letter-feeling-sad-about-financial-crisis-anxious-man-with-chronic-depression-having-pay-taxes-reading-bank-warning-paper_482257-41135.jpg"
             },
             {
               title: "Flexible Closing Timeline",
               description: "Need to close in 7 days or need 60 days to move? You choose the exact closing date that fits your personal schedule.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/luxury-real-estate/villa-blanca-1600.webp"
+              imageSrc: "https://img.b2bpic.net/free-photo/giving-keys-apartment-owner_1098-19811.jpg"
             },
             {
               title: "Direct Buyer Disclosures",
               description: "We are direct property acquirers. We disclose all investor partnerships and contract assignment options up front.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/luxury-real-estate/casa-dorada-1600.webp"
+              imageSrc: "https://img.b2bpic.net/free-photo/senior-businessman-with-arms-crossed-outside-modern-office-building_1139-1083.jpg"
             }
           ]}
         />
@@ -109,7 +109,7 @@ export default function HomePage() {
       <div id="contact" data-webild-section="ContactParallaxCard" data-webild-section-id="ContactParallaxCard-1" data-section="contact">
         <ContactParallaxCard
           title="Contact Mel Direct"
-          imageSrc="https://storage.googleapis.com/webild/default/templates/luxury-real-estate/cta-bg-1600.webp"
+          imageSrc="https://img.b2bpic.net/free-photo/research-analyst-having-conversation-phone-call-office-talking-manager-about-business-project-with-charts-graphs-sales-consultant-using-smartphone-chat-about-statistics_482257-46097.jpg"
           inputs={[
             {
               name: "name",
