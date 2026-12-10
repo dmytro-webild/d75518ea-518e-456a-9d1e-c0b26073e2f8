@@ -11,7 +11,7 @@ export default function HomePage() {
       <div id="hero" data-webild-section="HeroVideoScroll" data-webild-section-id="HeroVideoScroll-1" data-section="hero">
         <HeroVideoScroll
           textAnimation="fade"
-          videoSrc="https://videos.pexels.com/video-files/8293007/8293007-hd_1280_720_30fps.mp4"
+          imageSrc="https://storage.googleapis.com/webild/users/user_3NIO0t3so4nHvV2JUcceYcp38MW/uploaded-1796938180394-zbu6zg9d.png"
           tag="North Georgia Property Acquisition Company"
           title="We Buy Homes for Cash."
           description="Any Condition. Flexible Closing. No Obligation."
@@ -53,7 +53,7 @@ export default function HomePage() {
           tag="North Georgia Residential Property Acquisitions"
           title="Fair cash offers for North Georgia homeowners, on your terms."
           description="We Buy Homes Cash is a residential property acquisition company serving Fulton, Gwinnett, Cobb, DeKalb, Cherokee, Forsyth, Hall, Paulding, Bartow, and surrounding North Georgia counties. We are direct property buyers, not a real estate listing agency."
-          imageSrc="https://img.b2bpic.net/free-photo/positive-business-partners-finishing-meeting-with-handshake_1262-18020.jpg"
+          imageSrc="https://storage.googleapis.com/webild/users/user_3NIO0t3so4nHvV2JUcceYcp38MW/uploaded-1796938180397-rlo1xag6.png"
           primaryButton={{
             text: "Get My Cash Offer",
             href: "#cash-offer"
