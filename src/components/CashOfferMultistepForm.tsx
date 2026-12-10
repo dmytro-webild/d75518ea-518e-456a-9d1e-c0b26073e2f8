@@ -358,6 +358,13 @@ export default function CashOfferMultistepForm({
         return false;
       }
     }
+    if (currentStep === 9 || currentStep === 10) {
+      if (!data.desiredPrice.trim()) {
+        setValidationError("Please enter your desired cash offer price in Step 9.");
+        if (currentStep === 10) setStep(9);
+        return false;
+      }
+    }
     if (currentStep === 10) {
       if (!data.tcpaConsent || !data.disclosureAccepted) {
         setValidationError("Please check both consent and disclosure boxes below to submit your cash offer application.");
@@ -481,10 +488,15 @@ export default function CashOfferMultistepForm({
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (step < 10) {
+      if (validateStep(step)) {
+        setStep(step + 1);
+      }
+      return;
+    }
     if (siteForm.sending || siteForm.sent) return;
     if (!validateStep(10)) return;
-    const fields = getFormattedData();
-    siteForm.submitFields(fields);
+    siteForm.onSubmit(e);
   };
 
   const stepsList = [
@@ -629,6 +641,120 @@ export default function CashOfferMultistepForm({
       {/* Main Form Content Container */}
       <form noValidate onSubmit={handleSubmit} className="space-y-6">
         {siteForm.honeypot}
+
+        {/* Hidden inputs for unmounted steps to ensure new FormData(form) captures all responses across steps */}
+        {step !== 1 && (
+          <>
+            <input type="hidden" name="firstName" value={data.firstName} />
+            <input type="hidden" name="middleName" value={data.middleName} />
+            <input type="hidden" name="lastName" value={data.lastName} />
+            <input type="hidden" name="phone" value={data.phone} />
+            <input type="hidden" name="email" value={data.email} />
+            <input type="hidden" name="mailingAddress" value={data.mailingAddress} />
+            <input type="hidden" name="preferredContact" value={data.preferredContact} />
+            <input type="hidden" name="applicantNotes" value={data.applicantNotes} />
+          </>
+        )}
+        {step !== 2 && (
+          <>
+            <input type="hidden" name="owners" value={data.owners.map((o) => o.name).filter(Boolean).join(", ")} />
+            <input type="hidden" name="maritalStatus" value={data.maritalStatus} />
+            <input type="hidden" name="spouseName" value={data.spouseName} />
+            <input type="hidden" name="ownershipPercentage" value={data.ownershipPercentage} />
+            <input type="hidden" name="ownershipTypes" value={data.ownershipTypes.join(", ")} />
+            <input type="hidden" name="authorityToSell" value={data.authorityToSell} />
+            <input type="hidden" name="allOwnersAgree" value={data.allOwnersAgree} />
+            <input type="hidden" name="ownershipNotes" value={data.ownershipNotes} />
+          </>
+        )}
+        {step !== 3 && (
+          <>
+            <input type="hidden" name="propertyAddress" value={data.propertyAddress} />
+            <input type="hidden" name="county" value={data.county} />
+            <input type="hidden" name="parcelNumber" value={data.parcelNumber} />
+            <input type="hidden" name="propertyType" value={data.propertyType} />
+            <input type="hidden" name="acreage" value={data.acreage} />
+            <input type="hidden" name="squareFootage" value={data.squareFootage} />
+            <input type="hidden" name="yearBuilt" value={data.yearBuilt} />
+            <input type="hidden" name="bedrooms" value={data.bedrooms} />
+            <input type="hidden" name="bathrooms" value={data.bathrooms} />
+            <input type="hidden" name="structures" value={data.structures.join(", ")} />
+            <input type="hidden" name="propertyNotes" value={data.propertyNotes} />
+          </>
+        )}
+        {step !== 4 && (
+          <>
+            <input type="hidden" name="firstMortgage" value={data.firstMortgage} />
+            <input type="hidden" name="secondMortgage" value={data.secondMortgage} />
+            <input type="hidden" name="liens" value={data.liens.join(", ")} />
+            <input type="hidden" name="backTaxes" value={data.backTaxes} />
+            <input type="hidden" name="hoaDuesOwed" value={data.hoaDuesOwed} />
+            <input type="hidden" name="estimatedValue" value={data.estimatedValue} />
+            <input type="hidden" name="financialNotes" value={data.financialNotes} />
+          </>
+        )}
+        {step !== 5 && (
+          <>
+            <input type="hidden" name="foreclosureStatus" value={data.foreclosureStatus} />
+            <input type="hidden" name="auctionDate" value={data.auctionDate} />
+            <input type="hidden" name="bankruptcyStatus" value={data.bankruptcyStatus} />
+            <input type="hidden" name="taxSaleStatus" value={data.taxSaleStatus} />
+            <input type="hidden" name="codeViolations" value={data.codeViolations} />
+            <input type="hidden" name="openPermits" value={data.openPermits} />
+            <input type="hidden" name="legalNotes" value={data.legalNotes} />
+          </>
+        )}
+        {step !== 6 && (
+          <>
+            <input type="hidden" name="roofCondition" value={data.roofCondition} />
+            <input type="hidden" name="hvacCondition" value={data.hvacCondition} />
+            <input type="hidden" name="plumbingCondition" value={data.plumbingCondition} />
+            <input type="hidden" name="electricalCondition" value={data.electricalCondition} />
+            <input type="hidden" name="foundationCondition" value={data.foundationCondition} />
+            <input type="hidden" name="interiorCondition" value={data.interiorCondition} />
+            <input type="hidden" name="exteriorCondition" value={data.exteriorCondition} />
+            <input type="hidden" name="landscapingCondition" value={data.landscapingCondition} />
+            <input type="hidden" name="conditionDescription" value={data.conditionDescription} />
+            <input type="hidden" name="estimatedRepairCost" value={data.estimatedRepairCost} />
+            <input type="hidden" name="uploadedPhotos" value={data.uploadedPhotos.map((p) => `${p.name} (${p.size})`).join(", ")} />
+            <input type="hidden" name="conditionNotes" value={data.conditionNotes} />
+          </>
+        )}
+        {step !== 7 && (
+          <>
+            <input type="hidden" name="occupancyStatus" value={data.occupancyStatus} />
+            <input type="hidden" name="monthlyRent" value={data.monthlyRent} />
+            <input type="hidden" name="leaseStatus" value={data.leaseStatus} />
+            <input type="hidden" name="rentPaymentStatus" value={data.rentPaymentStatus} />
+            <input type="hidden" name="occupancyNotes" value={data.occupancyNotes} />
+          </>
+        )}
+        {step !== 8 && (
+          <>
+            <input type="hidden" name="hasHOA" value={data.hasHOA} />
+            <input type="hidden" name="hoaFees" value={data.hoaFees} />
+            <input type="hidden" name="insuranceStatus" value={data.insuranceStatus} />
+            <input type="hidden" name="hoaNotes" value={data.hoaNotes} />
+          </>
+        )}
+        {step !== 9 && (
+          <>
+            <input type="hidden" name="desiredPrice" value={data.desiredPrice} />
+            <input type="hidden" name="sellingMotivation" value={data.sellingMotivation} />
+            <input type="hidden" name="targetClosingTimeline" value={data.targetClosingTimeline} />
+            <input type="hidden" name="termFlexibility" value={data.termFlexibility.join(", ")} />
+            <input type="hidden" name="sellingNotes" value={data.sellingNotes} />
+          </>
+        )}
+        {step !== 10 && (
+          <>
+            <input type="hidden" name="uploadedDocuments" value={data.uploadedDocuments.map((d) => d.name).join(", ")} />
+            <input type="hidden" name="tcpaConsent" value={data.tcpaConsent ? "Agreed" : "Not Agreed"} />
+            <input type="hidden" name="disclosureAccepted" value={data.disclosureAccepted ? "Accepted" : "Not Accepted"} />
+          </>
+        )}
+
+        {/* Formatted Summary Hidden Inputs */}
         {Object.entries(getFormattedData()).map(([key, value]) => (
           <input key={key} type="hidden" name={key} value={value} />
         ))}
@@ -657,6 +783,7 @@ export default function CashOfferMultistepForm({
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">First Name *</label>
                     <input
                       type="text"
+                      name="firstName"
                       required
                       value={data.firstName}
                       onChange={(e) => updateField("firstName", e.target.value)}
@@ -668,6 +795,7 @@ export default function CashOfferMultistepForm({
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Middle Name</label>
                     <input
                       type="text"
+                      name="middleName"
                       value={data.middleName}
                       onChange={(e) => updateField("middleName", e.target.value)}
                       placeholder="e.g. Robert"
@@ -678,6 +806,7 @@ export default function CashOfferMultistepForm({
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Last Name *</label>
                     <input
                       type="text"
+                      name="lastName"
                       required
                       value={data.lastName}
                       onChange={(e) => updateField("lastName", e.target.value)}
@@ -692,6 +821,7 @@ export default function CashOfferMultistepForm({
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Phone Number (Call/Text) *</label>
                     <input
                       type="tel"
+                      name="phone"
                       required
                       value={data.phone}
                       onChange={(e) => updateField("phone", e.target.value)}
@@ -703,6 +833,7 @@ export default function CashOfferMultistepForm({
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Email Address (Optional)</label>
                     <input
                       type="email"
+                      name="email"
                       value={data.email}
                       onChange={(e) => updateField("email", e.target.value)}
                       placeholder="e.g. "
@@ -715,6 +846,7 @@ export default function CashOfferMultistepForm({
                   <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Current Mailing Address</label>
                   <input
                     type="text"
+                    name="mailingAddress"
                     value={data.mailingAddress}
                     onChange={(e) => updateField("mailingAddress", e.target.value)}
                     placeholder="Street, City, State, Zip (if different from property address)"
@@ -770,6 +902,7 @@ export default function CashOfferMultistepForm({
                         <span className="text-xs font-mono text-foreground/50 w-6">#{idx + 1}</span>
                         <input
                           type="text"
+                          name={`owner_${idx + 1}`}
                           required
                           value={owner.name}
                           onChange={(e) => handleOwnerNameChange(owner.id, e.target.value)}
@@ -801,6 +934,7 @@ export default function CashOfferMultistepForm({
                   <div>
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Marital Status</label>
                     <select
+                      name="maritalStatus"
                       value={data.maritalStatus}
                       onChange={(e) => updateField("maritalStatus", e.target.value)}
                       className="w-full h-11 px-4 rounded-lg border border-border bg-background text-foreground text-sm focus:border-accent focus:outline-none"
@@ -820,6 +954,7 @@ export default function CashOfferMultistepForm({
                       <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Spouse Full Legal Name</label>
                       <input
                         type="text"
+                        name="spouseName"
                         value={data.spouseName}
                         onChange={(e) => updateField("spouseName", e.target.value)}
                         placeholder="Spouse Name"
@@ -832,6 +967,7 @@ export default function CashOfferMultistepForm({
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Ownership Percentage</label>
                     <input
                       type="text"
+                      name="ownershipPercentage"
                       value={data.ownershipPercentage}
                       onChange={(e) => updateField("ownershipPercentage", e.target.value)}
                       placeholder="e.g. 100%, 50/50, 33%"
@@ -868,6 +1004,8 @@ export default function CashOfferMultistepForm({
                         >
                           <input
                             type="checkbox"
+                            name="ownershipTypes"
+                            value={type}
                             checked={checked}
                             onChange={() => toggleArrayItem("ownershipTypes", type)}
                             className="rounded border-border text-accent focus:ring-accent"
@@ -883,6 +1021,7 @@ export default function CashOfferMultistepForm({
                   <div>
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Who Has Authority to Sell?</label>
                     <select
+                      name="authorityToSell"
                       value={data.authorityToSell}
                       onChange={(e) => updateField("authorityToSell", e.target.value)}
                       className="w-full h-11 px-4 rounded-lg border border-border bg-background text-foreground text-sm focus:border-accent focus:outline-none"
@@ -899,6 +1038,7 @@ export default function CashOfferMultistepForm({
                   <div>
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Do All Deeded Owners Agree to Sell?</label>
                     <select
+                      name="allOwnersAgree"
                       value={data.allOwnersAgree}
                       onChange={(e) => updateField("allOwnersAgree", e.target.value)}
                       className="w-full h-11 px-4 rounded-lg border border-border bg-background text-foreground text-sm focus:border-accent focus:outline-none"
@@ -927,6 +1067,7 @@ export default function CashOfferMultistepForm({
                   <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Property Street Address *</label>
                   <input
                     type="text"
+                    name="propertyAddress"
                     required
                     value={data.propertyAddress}
                     onChange={(e) => updateField("propertyAddress", e.target.value)}
@@ -939,6 +1080,7 @@ export default function CashOfferMultistepForm({
                   <div>
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">North GA County</label>
                     <select
+                      name="county"
                       value={data.county}
                       onChange={(e) => updateField("county", e.target.value)}
                       className="w-full h-11 px-4 rounded-lg border border-border bg-background text-foreground text-sm focus:border-accent focus:outline-none"
@@ -954,6 +1096,7 @@ export default function CashOfferMultistepForm({
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Parcel Number / APN (Optional)</label>
                     <input
                       type="text"
+                      name="parcelNumber"
                       value={data.parcelNumber}
                       onChange={(e) => updateField("parcelNumber", e.target.value)}
                       placeholder="e.g. 12-345-678"
@@ -963,6 +1106,7 @@ export default function CashOfferMultistepForm({
                   <div>
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Property Type</label>
                     <select
+                      name="propertyType"
                       value={data.propertyType}
                       onChange={(e) => updateField("propertyType", e.target.value)}
                       className="w-full h-11 px-4 rounded-lg border border-border bg-background text-foreground text-sm focus:border-accent focus:outline-none"
@@ -983,6 +1127,7 @@ export default function CashOfferMultistepForm({
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Sq Footage</label>
                     <input
                       type="text"
+                      name="squareFootage"
                       value={data.squareFootage}
                       onChange={(e) => updateField("squareFootage", e.target.value)}
                       placeholder="e.g. 2,100 sq ft"
@@ -993,6 +1138,7 @@ export default function CashOfferMultistepForm({
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Year Built</label>
                     <input
                       type="text"
+                      name="yearBuilt"
                       value={data.yearBuilt}
                       onChange={(e) => updateField("yearBuilt", e.target.value)}
                       placeholder="e.g. 1995"
@@ -1002,6 +1148,7 @@ export default function CashOfferMultistepForm({
                   <div>
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Bedrooms</label>
                     <select
+                      name="bedrooms"
                       value={data.bedrooms}
                       onChange={(e) => updateField("bedrooms", e.target.value)}
                       className="w-full h-11 px-4 rounded-lg border border-border bg-background text-foreground text-sm focus:border-accent focus:outline-none"
@@ -1014,6 +1161,7 @@ export default function CashOfferMultistepForm({
                   <div>
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Bathrooms</label>
                     <select
+                      name="bathrooms"
                       value={data.bathrooms}
                       onChange={(e) => updateField("bathrooms", e.target.value)}
                       className="w-full h-11 px-4 rounded-lg border border-border bg-background text-foreground text-sm focus:border-accent focus:outline-none"
@@ -1052,6 +1200,8 @@ export default function CashOfferMultistepForm({
                         >
                           <input
                             type="checkbox"
+                            name="structures"
+                            value={item}
                             checked={checked}
                             onChange={() => toggleArrayItem("structures", item)}
                             className="rounded border-border text-accent focus:ring-accent"
@@ -1080,6 +1230,7 @@ export default function CashOfferMultistepForm({
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">1st Mortgage Balance ($)</label>
                     <input
                       type="text"
+                      name="firstMortgage"
                       value={data.firstMortgage}
                       onChange={(e) => updateField("firstMortgage", e.target.value)}
                       placeholder="e.g. $140,000 (or $0 if free & clear)"
@@ -1090,6 +1241,7 @@ export default function CashOfferMultistepForm({
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">2nd Mortgage / HELOC ($)</label>
                     <input
                       type="text"
+                      name="secondMortgage"
                       value={data.secondMortgage}
                       onChange={(e) => updateField("secondMortgage", e.target.value)}
                       placeholder="e.g. $15,000"
@@ -1114,6 +1266,8 @@ export default function CashOfferMultistepForm({
                         >
                           <input
                             type="checkbox"
+                            name="liens"
+                            value={lien}
                             checked={checked}
                             onChange={() => toggleArrayItem("liens", lien)}
                             className="rounded border-border text-accent focus:ring-accent"
@@ -1130,6 +1284,7 @@ export default function CashOfferMultistepForm({
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Back Taxes Owed ($)</label>
                     <input
                       type="text"
+                      name="backTaxes"
                       value={data.backTaxes}
                       onChange={(e) => updateField("backTaxes", e.target.value)}
                       placeholder="e.g. $3,500"
@@ -1140,6 +1295,7 @@ export default function CashOfferMultistepForm({
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">HOA Dues / Liens Owed ($)</label>
                     <input
                       type="text"
+                      name="hoaDuesOwed"
                       value={data.hoaDuesOwed}
                       onChange={(e) => updateField("hoaDuesOwed", e.target.value)}
                       placeholder="e.g. $1,200"
@@ -1150,6 +1306,7 @@ export default function CashOfferMultistepForm({
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Estimated Value ($)</label>
                     <input
                       type="text"
+                      name="estimatedValue"
                       value={data.estimatedValue}
                       onChange={(e) => updateField("estimatedValue", e.target.value)}
                       placeholder="e.g. $320,000"
@@ -1174,6 +1331,7 @@ export default function CashOfferMultistepForm({
                   <div>
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Foreclosure Status</label>
                     <select
+                      name="foreclosureStatus"
                       value={data.foreclosureStatus}
                       onChange={(e) => updateField("foreclosureStatus", e.target.value)}
                       className="w-full h-11 px-4 rounded-lg border border-border bg-background text-foreground text-sm focus:border-accent focus:outline-none"
@@ -1195,6 +1353,7 @@ export default function CashOfferMultistepForm({
                       </label>
                       <input
                         type="date"
+                        name="auctionDate"
                         value={data.auctionDate}
                         onChange={(e) => updateField("auctionDate", e.target.value)}
                         className="w-full h-11 px-4 rounded-lg border border-destructive bg-background text-foreground text-sm focus:outline-none"
@@ -1205,6 +1364,7 @@ export default function CashOfferMultistepForm({
                   <div>
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Bankruptcy Status</label>
                     <select
+                      name="bankruptcyStatus"
                       value={data.bankruptcyStatus}
                       onChange={(e) => updateField("bankruptcyStatus", e.target.value)}
                       className="w-full h-11 px-4 rounded-lg border border-border bg-background text-foreground text-sm focus:border-accent focus:outline-none"
@@ -1221,6 +1381,7 @@ export default function CashOfferMultistepForm({
                   <div>
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Tax Sale Status</label>
                     <select
+                      name="taxSaleStatus"
                       value={data.taxSaleStatus}
                       onChange={(e) => updateField("taxSaleStatus", e.target.value)}
                       className="w-full h-11 px-4 rounded-lg border border-border bg-background text-foreground text-sm focus:border-accent focus:outline-none"
@@ -1233,6 +1394,7 @@ export default function CashOfferMultistepForm({
                   <div>
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Code Violations</label>
                     <select
+                      name="codeViolations"
                       value={data.codeViolations}
                       onChange={(e) => updateField("codeViolations", e.target.value)}
                       className="w-full h-11 px-4 rounded-lg border border-border bg-background text-foreground text-sm focus:border-accent focus:outline-none"
@@ -1245,6 +1407,7 @@ export default function CashOfferMultistepForm({
                   <div>
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Open Permits</label>
                     <select
+                      name="openPermits"
                       value={data.openPermits}
                       onChange={(e) => updateField("openPermits", e.target.value)}
                       className="w-full h-11 px-4 rounded-lg border border-border bg-background text-foreground text-sm focus:border-accent focus:outline-none"
@@ -1282,6 +1445,7 @@ export default function CashOfferMultistepForm({
                     <div key={sys.key}>
                       <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">{sys.label}</label>
                       <select
+                        name={sys.key}
                         value={data[sys.key as keyof MultistepFormData] as string}
                         onChange={(e) =>
                           updateField(sys.key as keyof MultistepFormData, e.target.value)
@@ -1302,6 +1466,7 @@ export default function CashOfferMultistepForm({
                   <div>
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Estimated Repair Costs</label>
                     <select
+                      name="estimatedRepairCost"
                       value={data.estimatedRepairCost}
                       onChange={(e) => updateField("estimatedRepairCost", e.target.value)}
                       className="w-full h-11 px-4 rounded-lg border border-border bg-background text-foreground text-sm focus:border-accent focus:outline-none"
@@ -1318,6 +1483,7 @@ export default function CashOfferMultistepForm({
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Overall Repairs Description</label>
                     <input
                       type="text"
+                      name="conditionDescription"
                       value={data.conditionDescription}
                       onChange={(e) => updateField("conditionDescription", e.target.value)}
                       placeholder="e.g. Needs new roof, foundation settling, kitchen updated in 1980"
@@ -1423,6 +1589,7 @@ export default function CashOfferMultistepForm({
                       <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Monthly Rent ($)</label>
                       <input
                         type="text"
+                        name="monthlyRent"
                         value={data.monthlyRent}
                         onChange={(e) => updateField("monthlyRent", e.target.value)}
                         placeholder="e.g. $1,400"
@@ -1432,6 +1599,7 @@ export default function CashOfferMultistepForm({
                     <div>
                       <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Lease Term Status</label>
                       <select
+                        name="leaseStatus"
                         value={data.leaseStatus}
                         onChange={(e) => updateField("leaseStatus", e.target.value)}
                         className="w-full h-11 px-4 rounded-lg border border-border bg-background text-foreground text-sm focus:border-accent focus:outline-none"
@@ -1445,6 +1613,7 @@ export default function CashOfferMultistepForm({
                     <div>
                       <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Rent Payment Status</label>
                       <select
+                        name="rentPaymentStatus"
                         value={data.rentPaymentStatus}
                         onChange={(e) => updateField("rentPaymentStatus", e.target.value)}
                         className="w-full h-11 px-4 rounded-lg border border-border bg-background text-foreground text-sm focus:border-accent focus:outline-none"
@@ -1474,6 +1643,7 @@ export default function CashOfferMultistepForm({
                   <div>
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Is Property in an HOA?</label>
                     <select
+                      name="hasHOA"
                       value={data.hasHOA}
                       onChange={(e) => updateField("hasHOA", e.target.value)}
                       className="w-full h-11 px-4 rounded-lg border border-border bg-background text-foreground text-sm focus:border-accent focus:outline-none"
@@ -1489,6 +1659,7 @@ export default function CashOfferMultistepForm({
                       <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">HOA Fees ($ per year/mo)</label>
                       <input
                         type="text"
+                        name="hoaFees"
                         value={data.hoaFees}
                         onChange={(e) => updateField("hoaFees", e.target.value)}
                         placeholder="e.g. $150/month"
@@ -1500,6 +1671,7 @@ export default function CashOfferMultistepForm({
                   <div>
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Homeowners Insurance Policy</label>
                     <select
+                      name="insuranceStatus"
                       value={data.insuranceStatus}
                       onChange={(e) => updateField("insuranceStatus", e.target.value)}
                       className="w-full h-11 px-4 rounded-lg border border-border bg-background text-foreground text-sm focus:border-accent focus:outline-none"
@@ -1529,6 +1701,7 @@ export default function CashOfferMultistepForm({
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Desired Cash Offer Price ($) *</label>
                     <input
                       type="text"
+                      name="desiredPrice"
                       required
                       value={data.desiredPrice}
                       onChange={(e) => updateField("desiredPrice", e.target.value)}
@@ -1540,6 +1713,7 @@ export default function CashOfferMultistepForm({
                   <div>
                     <label className="block text-xs font-semibold mb-1 uppercase tracking-wide">Primary Motivation for Selling</label>
                     <select
+                      name="sellingMotivation"
                       value={data.sellingMotivation}
                       onChange={(e) => updateField("sellingMotivation", e.target.value)}
                       className="w-full h-11 px-4 rounded-lg border border-border bg-background text-foreground text-sm focus:border-accent focus:outline-none"
@@ -1608,6 +1782,8 @@ export default function CashOfferMultistepForm({
                         >
                           <input
                             type="checkbox"
+                            name="termFlexibility"
+                            value={term}
                             checked={checked}
                             onChange={() => toggleArrayItem("termFlexibility", term)}
                             className="rounded border-border text-accent focus:ring-accent"
@@ -1721,6 +1897,7 @@ export default function CashOfferMultistepForm({
                   <label className="flex items-start gap-3 cursor-pointer text-xs">
                     <input
                       type="checkbox"
+                      name="tcpaConsent"
                       required
                       checked={data.tcpaConsent}
                       onChange={(e) => updateField("tcpaConsent", e.target.checked)}
@@ -1734,6 +1911,7 @@ export default function CashOfferMultistepForm({
                   <label className="flex items-start gap-3 cursor-pointer text-xs">
                     <input
                       type="checkbox"
+                      name="disclosureAccepted"
                       required
                       checked={data.disclosureAccepted}
                       onChange={(e) => updateField("disclosureAccepted", e.target.checked)}
@@ -1767,6 +1945,7 @@ export default function CashOfferMultistepForm({
                 >
                   <textarea
                     rows={3}
+                    name={`${["applicant", "ownership", "property", "financial", "legal", "condition", "occupancy", "hoa", "selling"][step - 1]}Notes`}
                     value={
                       (data[`${["applicant", "ownership", "property", "financial", "legal", "condition", "occupancy", "hoa", "selling"][step - 1]}Notes` as keyof MultistepFormData] as string) || ""
                     }
